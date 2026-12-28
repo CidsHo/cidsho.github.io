@@ -1,5 +1,6 @@
 // copyText.js
 function copyText(text) {
+    if (!navigator.clipboard) return showNotification('复制失败，请手动复制');
     navigator.clipboard.writeText(text).then(() => {
         showNotification(); // 显示提示框
     }).catch(() => {
@@ -19,13 +20,13 @@ function showNotification(message = '已复制到剪贴板！') {
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+export function setupContacts() {
     const contactInfo = document.querySelector('.contact-info');
     if (contactInfo) {
         contactInfo.addEventListener('click', (event) => {
             if (event.target.tagName === 'P') {
-                copyText(event.target.textContent);
+                copyText(event.target.dataset.copy ?? event.target.textContent);
             }
         });
     }
-});
+}

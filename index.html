@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cids' Park</title>
     <link rel="stylesheet" href="styles/components.css"> <!-- 引用所有通用组件样式 -->
-    <link rel="stylesheet" href="styles/index.css"> <!-- 首页特有样式 -->
+    <link rel="stylesheet" data-page-style href="styles/index.css"> <!-- 首页特有样式 -->
     <!-- Favicon 配置 -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -14,32 +14,19 @@
     <meta name="msapplication-TileColor" content="#ffffff">
 </head>
 <body class="home-page">
-    <div id="content" style="display: none;">
-        <!-- 首页文字按钮 -->
-        <div class="home-buttons">
-            <a href="about.html" class="home-button">About Me&lt;</a>
-            <a href="portfolio.html" class="home-button">Mass. Works</a>
-        </div>
-
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="index.html" aria-current="page">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="portfolio.html">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="home">
+    <div id="content">
         <!-- 欢迎部分 -->
         <section id="welcome" class="welcome-section">
-            <!-- 21:9 银幕容器 -->
-            <div class="screen-container">
-                <div id="loading-screen">
-                    <div class="loading-spinner"></div>
-                    <p>Loading...</p>
-                </div>
-
-                <!-- 图片 -->
-                <img class="screen-media" src="" alt="">
-
-                <!-- 图片介绍文字区 -->
-                <div class="image-caption">
-                    <p class="caption-line-1"></p>
-                    <p class="caption-line-2"></p>
-                    <p class="caption-line-3"></p>
-                </div>
-            </div>
+            <section class="screen-container" id="stage" aria-label="作品展览"></section>
 
             <!-- 银幕下方文字 -->
             <div class="screen-text">
@@ -87,8 +74,8 @@
                 
                     <!-- 联系方式 -->
                     <div class="contact-info">
-                        <p onclick="copyText('+852 5223 4424')">Contact: tel: +852 5223 4424</p>
-                        <p onclick="copyText('hocids@tongji.edu.cn')">Email: hocids@tongji.edu.cn</p>
+                        <p data-copy="+852 5223 4424">Contact: tel: +852 5223 4424</p>
+                        <p data-copy="hocids@tongji.edu.cn">Email: hocids@tongji.edu.cn</p>
                     </div>
                 </div>
             </div>
@@ -99,8 +86,7 @@
             </div>
         </section>
     </div>
-
-    <!-- 脚本 -->
-    <script type="module" src="scripts/script.js"></script>
+</div>
+<script type="module" src="scripts/script.js"></script>
 </body>
 </html>

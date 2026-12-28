@@ -1,61 +1,51 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>关闭应用安全边界</title>
-    <!-- 引入 favicon -->
+    <title>VRST小记</title>
     <link rel="stylesheet" href="../../../../styles/components.css">
-    <link rel="stylesheet" href="../../../../styles/blog.css">
+    <link rel="stylesheet" data-page-style href="../../../../styles/blog.css">
+
     <link rel="icon" type="image/png" href="../../../../assets/favicon.png">
     <link rel="apple-touch-icon" href="../../../../assets/favicon.png">
     <link rel="manifest" href="../../../../assets/site.webmanifest">
 </head>
 <body class="blog-page">
-    <div class="blog-container">
-        <button class="back-button">
-            <img src="../../../assets/back-icon.png" alt="返回" class="back-icon">
-            返回
-        </button>
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="blog">
 
-        <!-- 右上角导航栏 -->
-        <header>
-            <nav id="navbar" class="top-navbar">
-                <div class="nav-links">
-                    <a href="../../../../index.html" class="nav-item">Prologue</a>
-                    <a href="../../../../portfolio.html" class="nav-item active">Mass. Whims</a>
-                    <a href="../../../../about.html" class="nav-item">About</a>
-                    <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-                </div>
-            </nav>
-        </header>
-        <!-- Banner 区 -->
-        <div class="blog-banner">
-            <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
-            <div class="banner-caption">
+<div class="blog-container">
+    <button id="back-button" class="back-button">
+    <img src="../../../../assets/back-icon.png" alt="返回" class="back-icon"> 返回
+</button>
+    <div class="blog-banner">
+        <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
+        <div class="banner-caption"></div>
+    </div>
+    <div class="blog-content-wrapper">
+        <div class="blog-header">
+            <h1 class="blog-title">VRST小记</h1>
+            <h4 class="blog-subtitle">First release at <a href="https://github.com/CidsHo/BoundlessSetting">https://github.com/CidsHo/BoundlessSetting</a></h4>
+        </div>
+        <div class="blog-author">
+            <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
+            <div class="author-info">
+                <p class="author-name">Cids Ho</p>
+                <p class="author-bio"></p>
             </div>
         </div>
-
-        <!-- 博客内容容器 -->
-        <div class="blog-content-wrapper">
-            <div class="blog-header">
-                <h1 class="blog-title">VRST小记</h1>
-                <h4 class="blog-subtitle">First release at <a href="https://github.com/CidsHo/BoundlessSetting">https://github.com/CidsHo/BoundlessSetting</a></h4>
-            </div>
-
-            <!-- 作者信息 -->
-            <div class="blog-author">
-                <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
-                <div class="author-info">
-                    <p class="author-name">Cids Ho</p>
-                    <p class="author-bio"></p>
-                </div>
-            </div>
-
-            <div class="blog-content">
-                <div class="blog-text">
-
-                    <p><i>仅测试在Unity上开发Meta Quest应用的情况</i></p>
+        <div class="blog-content">
+            <div class="blog-text">
+<p><i>仅测试在Unity上开发Meta Quest应用的情况</i></p>
 
                     <i> Last Available in 7.13.2024</i>
 
@@ -75,28 +65,21 @@
                         </div>
                     </div>
 
-                    <s>注意，仅对当前应用有效。同时该方法会导致应用无法上架Meta商店，因目前该功能只对少数应用开放，上传任何包括此flag的非白名单应用都会被系统直接拒绝。</s> 
+                    <s>注意，仅对当前应用有效。同时该方法会导致应用无法上架Meta商店，因目前该功能只对少数应用开放，上传任何包括此flag的非白名单应用都会被系统直接拒绝。</s>
 
-                    <p>该方法已记录于官方开发文档：<a href="https://developer.oculus.com/documentation/unity/unity-boundaryless/"></a>Boundaryless App</a></p>
-                    
+                    <p>该方法已记录于官方开发文档：<a href="https://developer.oculus.com/documentation/unity/unity-boundaryless/"></a>Boundaryless App</p>
+
                     <p>仅在一体机运行时有效，在串流模式下无效。</p>
-
-                </div>
-
-                <!-- 日期和标签区 -->
-                <div class="blog-footer">
-                    <p class="blog-date">发布日期：2024年08月1日</p>
-                    <div class="blog-tags">
-                        <span class="tag">Unity开发</span>
-                        <span class="tag">Quest3应用</span>
-                    </div>
-                </div>
+            </div>
+            <div class="blog-footer">
+                <div class="blog-date work-meta"><time datetime="2024-08-01">2024.08.01</time></div>
+                <div class="blog-tags"><span class="tag">Unity开发</span>
+<span class="tag">Quest3应用</span></div>
             </div>
         </div>
-    </div>  
-    
-    <!-- 脚本 -->
-    <script type="module" src="../../../../scripts/script.js"></script>
-    <script type="module" src="../../../../scripts/blog.js"></script>
+    </div>
+</div>
+</div>
+<script type="module" src="../../../../scripts/script.js"></script>
 </body>
 </html>

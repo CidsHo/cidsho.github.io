@@ -3,7 +3,7 @@
 /* 页面背景 */
 .photo-page {
     background-color: #181D25;
-    background-image: url('../assets/texture.png');
+    background-image: url('../assets/responsive/eb7bf84b7e775a2dfa4a-1000.webp');
     background-repeat: repeat;
     background-size: 500px 500px;
     background-blend-mode: overlay;
@@ -11,7 +11,7 @@
     display: block;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: var(--nav-space) 20px 20px;
     width: 100%;
     overflow-y: auto; /* 保留垂直滚动 */
     box-sizing: border-box; /* 新增 */
@@ -22,7 +22,9 @@
     background-color: #fff; /* 白色画布 */
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    max-width: 800px;
+    max-width: 840px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
     padding: 20px;
     margin: 0 auto; /* 水平居中 */
     width: auto; /* 新增 */
@@ -58,7 +60,7 @@
 /* 照片标题 */
 .photo-title {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
+    font-size: var(--title-size);
     color: #333;
     margin-bottom: 10px;
 }
@@ -66,7 +68,7 @@
 /* 照片描述 */
 .photo-description {
     font-family: 'Anek Latin', sans-serif;
-    font-size: 16px;
+    font-size: var(--body-size);
     color: #666;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -82,21 +84,15 @@
 
 .photo-tags .tag {
     font-family: 'Anek Latin', sans-serif;
-    font-size: 14px; /* 默认字体大小 */
+    font-size: var(--tag-size);
     color: #333;
     background-color: #f0f0f0;
     padding: 6px 12px; /* 内边距 */
     border-radius: 5px;
-    white-space: nowrap; /* 防止标签内文字换行 */
+    max-width: 100%;
+    box-sizing: border-box;
     min-width: 60px; /* 设置最小宽度 */
     text-align: center; /* 文字居中 */
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-/* 鼠标悬停效果 */
-.photo-tags .tag:hover {
-    background-color: #e0e0e0;
-    transform: scale(1.05);
 }
 
 /* 返回按钮样式 */
@@ -135,15 +131,15 @@
 
     .photo-page {
         background-color: #00000000;
-        background-image: url('../assets/texture-bg.png');
+        background-image: url('../assets/responsive/c2c5da53831c3315681c-1000.webp');
     }
 
     .photo-title {
-        font-size: 24px;
+        font-size: var(--title-size);
     }
 
     .photo-description {
-        font-size: 14px;
+        font-size: var(--body-size);
     }
 
     .photo-tags {
@@ -151,14 +147,15 @@
     }
 
     .photo-tags .tag {
-        font-size: 12px; /* 缩小字体大小 */
+        font-size: var(--tag-size);
         padding: 4px 8px; /* 缩小内边距 */
         min-width: 50px; /* 缩小最小宽度 */
     }
 
     .photo-container {
-        width: calc(100% - 20px); /* 小屏幕减少边距 */
-        margin: 0 10px;
+        width: 100%;
+        margin: auto;
+        padding: clamp(12px, 4vw, 20px);
     }
 
     .photo-title, .photo-description, .photo-tags {
@@ -174,7 +171,7 @@
     }
 
     .photo-tags .tag {
-        font-size: 11px; /* 进一步缩小字体大小 */
+        font-size: var(--tag-size);
         padding: 3px 6px; /* 进一步缩小内边距 */
         min-width: 40px; /* 进一步缩小最小宽度 */
     }
@@ -189,4 +186,44 @@
 /* 移除子元素滚动条 */
 .photo-container {
     overflow: visible; /* 确保默认值 */
+}
+.photo-wrapper :is(video, canvas, iframe, img) { max-width: 100%; }
+
+/* Every segment reserves its space before download, with no inline baseline. */
+.project-pages {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+.project-sheet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+.photo-container.expanded { max-width: 1960px; }
+
+/* The project sheets already include their own paper, type and colour. */
+.photo-page:has(.project-pages) {
+    background: #101010;
+    color: #eee;
+}
+.photo-container:has(.project-pages) {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding-block: 0;
+}
+.project-pages { border-radius: 0; }
+.project-pages + .photo-info :is(h1, p, a) { color: inherit; }
+.project-pages + .photo-info .tag { color: #ccc; background: #222; }
+.photo-wrapper:has(.project-pages) ~ .back-button {
+    padding-inline: 0;
+    background: transparent;
+    color: #fff;
+}
+.photo-wrapper:has(.project-pages) ~ .back-button img { filter: invert(1); }
+@media (max-width: 860px) {
+    .photo-page:has(.project-pages), .photo-container:has(.project-pages) { padding-inline: 0; }
+    .project-pages + .photo-info, .photo-wrapper:has(.project-pages) ~ .back-button { margin-inline: 18px; }
 }

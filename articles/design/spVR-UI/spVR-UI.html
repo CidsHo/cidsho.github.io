@@ -1,123 +1,120 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShadowPlayVR UI Design</title>
-    <link rel="stylesheet" href="../../../../styles/components.css">
-    <link rel="stylesheet" href="../../../../styles/scroll.css">
-    
-    <!-- Favicon 配置 -->
-    <link rel="icon" type="image/png" href="../../../../assets/favicon.png">
-    <link rel="apple-touch-icon" href="../../../../assets/favicon.png">
-    <link rel="manifest" href="../../../../assets/site.webmanifest">
-    <meta name="msapplication-TileImage" content="assets/favicon.png">
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <title>ShadowPlay VR UI Design</title>
+    <link rel="stylesheet" href="../../../styles/components.css">
+    <link rel="stylesheet" data-page-style href="../../../styles/scroll.css">
+
+    <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+    <link rel="apple-touch-icon" href="../../../assets/favicon.png">
+    <link rel="manifest" href="../../../assets/site.webmanifest">
 </head>
-<body>
-    
-    <!-- 滚动区域 -->
-    <div class="scroll-area">
-        <div class="container">
-            <div class="multi-image-container">
-                <div class="image-wrapper" data-image-id="1">
-                    <img src="assets/Frontpage.png" alt="长图1" class="long-image">
-                    <div class="interest-point" style="left: 47%; top: 3%;" data-note="这是ShadowPlayVR系列项目的UI构成，这个项目的UI套件并不是一开始就确立的（需要服务于实验性项目的特质）。在完成Siggraph Asia上的展示后，我才将UI组件整理了出来。当前仍在持续更新。" data-image-id="1"></div>
-                    <div class="interest-point" style="left: 47%; top: 6%;" data-note="当前UI套件的最后开发实践在Unity 2022.3.17f1，目前最新版本为Unity 5, 使用XR Interaction Toolkit包（v3.x）辅助开发。最后应用实践于Quest3+PCVR。" data-image-id="1"></div>
-                    <div class="interest-point" style="left: 47%; top: 9%;" data-note="关于如何构建空间UI的组件库，业内完全没有公开的参考资料（包括我开发主要参考的Meta Horizon应用设计文档）。包括WWDC23的关于如何构建空间界面的视频，也只是非常泛化地展现了Vision Pro的一些预期交互效果和视觉呈现。我从移动端UI组件库构建的方向出发，根据我设计过程中的应用情形，构建了类似构成的UI组件库。" data-image-id="1"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="2">
-                    <img src="assets/Menu.png" alt="长图2" class="long-image">
-                </div>
-                <div class="image-wrapper" data-image-id="3">
-                    <img src="assets/Input.png" alt="长图3" class="long-image">
-                    <div class="interest-point" style="left: 20%; top: 3%;" data-note="空间界面的一大特征是与具身交互、多模态输入的高度融合，这意味着UI设计师需要从多维度去思考用户怎么与UI交互，UI怎么在多方面下给用户提供反馈，这奠定了后续一切设计的基础。我的开发精力有限，所以只选择了“注视”和“手柄”（辅以手势控制和Debug用的键鼠操作）作为输入方式。根据Meta提供的应用设计指引，需要明确应用符合的交互场合，这一页的内容就是作出这一声明。" data-image-id="3"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="4">
-                    <img src="assets/Color Palette.png" alt="长图4" class="long-image">
-                    <div class="interest-point" style="left: 25%; top: 3%;" data-note="色彩在整个实验过程中一直处于两个极端，要么是饱和度较高的拟真界面（模拟现实环境），要么是低饱和度的扁平化界面（模拟工具属性）。在初期的小样本实验当中，发现了两类界面对于专业/业余人群的吸引力差异，以及对于体验中沉浸感的差异。最终，我认为扁平化界面更符合本项目的空间界面的需求：将UI的工具属性和与现实区分的作用发挥出来（在后续的横向比较环节中，我发现这是虚拟现实应用的普遍做法，尤其是AR应用），尽可能降低UI在整个沉浸式活动、用户设计启发与实践、工作流环境活动的存在感。" data-image-id="4"></div>
-                    <div class="interest-point" style="left: 25%; top: 6%;" data-note="制定“轻UI”的整体设计方针后，中性色作为主题色的方案便自然诞生。在此基础上，我添加了两个高差异的色彩作为装饰色，以提升UI的视觉吸引力的同时，尽可能避免颜色污染加剧虚拟现实体验的视觉疲劳感。" data-image-id="4"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="5">
-                    <img src="assets/Typography.png" alt="长图5" class="long-image">
-                    <div class="interest-point" style="left: 25%; top: 3%;" data-note="英文字体选择上，我在小样本实验中发现衬线字体在虚拟现实环境中识别难度较高，往往需要比衬线字体大30%才能保证识读与满足视觉效果，最终我仅在主标题上使用了衬线字体，而主内容使用单一无衬线字体方便内容识别。中文显示上，衬线字体的问题更加明显且严重，所以所有中文内容都使用单一无衬线字体用于内容呈现。" data-image-id="5"></div>
-                    <div class="interest-point" style="left: 25%; top: 6%;" data-note="通常，UI组件库会提供一个字阶参考。但在空间界面上我发现这并不可控——在空间界面中，用户与界面的距离是不可控的，UI界面并不会与用户保持在一个稳定的距离，尤其是浮动面板界面的情况下，用户会选择将浮动面板像便签一样随处安放，查看面板内容也会根据不同情况选择主动靠近界面或者将界面拉近——而至于怎么做上展现的个体差异又非常大。我没找到一个合适的规定字阶的方法，所以没有在这部分对字阶作规定。" data-image-id="5"></div>
-                    <div class="interest-point" style="left: 25%; top: 9%;" data-note="我想到的一个方法是规定一个默认交互距离，然后用响应式的方式（或者相对数值）来调整字阶——根据用户与界面的距离调整界面的内容大小，实测下来效果并不好，因为近大远小的心理模型会被这个功能破坏，反而造成了更多的困惑。" data-image-id="5"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="6">
-                    <img src="assets/Misc..png" alt="长图6" class="long-image">
-                    <div class="interest-point" style="left: 25%; top: 9%;" data-note="圆角的量同样面临字阶的问题，不作赘述。这里我选择了一个相对保守的圆角量，仅为方便设计使用，仅供参考。" data-image-id="6"></div>
-                    <div class="interest-point" style="left: 25%; top: 9%;" data-note="阴影用于增添UI的“物品立体感”是空间界面的常见做法。而阴影的响应式设计在设计之初就已经敲定，在AR应用场景下，这显著地提高了用户对于UI方位的感知能力。" data-image-id="6"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="7">
-                    <img src="assets/Templates.png" alt="长图7" class="long-image">
-                    <div class="interest-point" style="left: 5%; top: 9%;" data-note="这部分是对我实际应用中的应用倒推得来的界面模板。我在总结的时候发现，空间界面无法像平面界面那样轻松在平面上呈现。平面界面的情况下，大部分的视觉元素尽管存在层级，但视觉上是以“平面”的形式存在，而空间界面中，视觉元素的层级关系是“立体”的，其存在“Z轴”距离（还会因为用户的交互活动改变，比如从侧面看界面，这在平面上是不可想象的），而这一点很难在平面上进行转述表达。我简化了“Z轴”概念，用图例结合说明的方式表明界面的层级关系。" data-image-id="7"></div>
-                    <div class="interest-point" style="left: 5%; top: 12%;" data-note="实际上这里展现的界面图示情况与现实的情况不符，从硬件角度看，界面在左右眼上显示的UI是不同的，但这里为了图示的直观性，我选择将左右眼的UI显示在同一页面上，但这就牺牲了一些基于立体感构建的设计元素，好在在这个场景中并不多。图示的比例也与实际的视角度（FOV）有差异，我原本想使用机内截图，但在平面呈现上严重鱼眼变形，并不直观。顺便一提，作为背景图的内容来自于一张Google Earth的机内截图" data-image-id="7"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="8">
-                    <img src="assets/Components.png" alt="长图8" class="long-image">
-                    <div class="interest-point" style="left: 4%; top: 9%;" data-note="相对来说，组件的平面呈现则简单得多，因为其大多基于Float-Panel设计，也就是三维空间内的二维内容。与界面部分不同，这部分并不是所有样式的控件都有被使用，仅作呈现之用。" data-image-id="8"></div>
-                    <div class="interest-point" style="left: 4%; top: 12%;" data-note="再次聊到规格的问题，我对被试者（n=32）进行了调查，发现用户对于空间界面的控件规格并不敏感，因为他们可以自由在空间中管理界面与他们的空间关系——太大就放远点，太小了就拉近些。顶多会在刚刚进入虚拟现实环境的时候花少许时间调整空间关系——我称之为“桌面整理”。不过用户反而在Panel内会关注控件之间的相对关系，以及在不可控HUD上对控件的大小有要求，而被问到关于大小的偏好，又呈现了较大的个体偏好差异。" data-image-id="8"></div>
-                </div>
-                <div class="image-wrapper" data-image-id="9">
-                    <img src="assets/UpdateLog.png" alt="长图9" class="long-image">
-                </div>
-                <div class="image-wrapper" data-image-id="10">
-                    <img src="assets/End.png" alt="长图10" class="long-image">
-                </div>
+<body class="scroll-page">
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="scroll" data-en="ShadowPlay VR UI Design">
+
+<div class="scroll-area">
+    <div class="info-container">
+        <div class="info-panel">
+            <h2 class="photo-title" data-en="ShadowPlay VR UI Design">ShadowPlay VR UI Design</h2>
+            <div class="work-meta"><time datetime="2025-01-11">2025.01.11</time></div>
+            <div class="description-container">
+<p class="photo-description"><strong>ShadowPlayVR 系列项目UI组件库，基于 PCVR/AR-MR 应用场景设计</strong></p>
             </div>
-        </div>
-        
-        <!-- 信息面板容器(在容器外部) - 只需一个 -->
-        <div class="info-container">
-            <div class="info-panel">
-                <h2 class="photo-title">ShadowPlay VR UI Design</h2>
-                <div class="author-info">
-                    <span class="tag">2025年01月11日</span>
-                </div>
-                
-                <div class="description-container">
-                    <p class="photo-description"><strong>ShadowPlayVR 系列项目UI组件库，基于 PCVR/AR-MR 应用场景设计</strong></p>
-                </div>
-                
-                <!-- 标签在文字介绍下方 -->
-                <div class="photo-tags">
-                    <span class="tag">设计</span>
-                    <span class="tag">设计研究</span>
-                    <span class="tag">虚拟现实系统设计</span>
-                    <span class="tag">UI设计</span>
-                </div>
-            </div>
+            <div class="photo-tags"><span class="tag" data-en="Design">设计</span>
+<span class="tag">设计研究</span>
+<span class="tag" data-en="VR System Design">虚拟现实系统设计</span>
+<span class="tag" data-en="UI Design">UI设计</span></div>
         </div>
     </div>
+    <div class="container">
+        <div class="multi-image-container"><div class="image-wrapper" data-image-id="1">
+            <img srcset="../../../assets/responsive/dfd2b62eb934c54fd0ad-2134.webp 2134w, ../../../assets/responsive/dfd2b62eb934c54fd0ad-2667.webp 2667w" sizes="213.36vh" src="assets/Frontpage.png" alt="长图1" class="long-image">
+            <button type="button" class="interest-point" style="left: 47%; top: 3%;" data-note="这是ShadowPlayVR系列项目的UI构成，这个项目的UI套件并不是一开始就确立的（需要服务于实验性项目的特质）。在完成Siggraph Asia上的展示后，我才将UI组件整理了出来。当前仍在持续更新。" data-label="项目缘起" data-label-en="Origins" data-image-id="1" data-note-en="These are the UI components I used across the ShadowPlayVR series. The projects were experimental, so I didn’t define a kit up front. I pulled the components together after showing the work at SIGGRAPH Asia. I’m still updating the kit."></button>
+<button type="button" class="interest-point" style="left: 47%; top: 6%;" data-note="当前UI套件的最后开发实践在Unity 2022.3.17f1，目前最新版本为Unity 5，使用XR Interaction Toolkit包（v3.x）辅助开发。最后应用实践于Quest3+PCVR。" data-label="开发环境" data-label-en="Toolset" data-image-id="1" data-note-en="I last worked on this UI kit in Unity 2022.3.17f1 with the XR Interaction Toolkit (v3.x). My notes list Unity 5 as the latest version at the time. I last used the kit on a Quest 3 connected to a PC."></button>
+<button type="button" class="interest-point" style="left: 47%; top: 9%;" data-note="关于如何构建空间UI的组件库，业内完全没有公开的参考资料（包括我开发主要参考的Meta Horizon应用设计文档）。包括WWDC23的关于如何构建空间界面的视频，也只是非常泛化地展现了Vision Pro的一些预期交互效果和视觉呈现。我从移动端UI组件库构建的方向出发，根据我设计过程中的应用情形，构建了类似构成的UI组件库。" data-label="设计参考" data-label-en="References" data-image-id="1" data-note-en="I couldn’t find any public guidance on building a component library for spatial UI, even in the Meta Horizon design docs I relied on most. Apple’s WWDC23 session on spatial interfaces gave only a broad picture of how Vision Pro interactions might look and feel. I used the structure of mobile UI libraries as a starting point and built mine around the situations I encountered while designing."></button>
+        </div>
+<div class="image-wrapper" data-image-id="2">
+            <img src="assets/Menu.png" alt="长图2" class="long-image">
 
-    <!-- 工具栏 -->
-    <div class="toolbar" id="toolbar">
-        <div class="toolbar-handle"></div>
-        <button class="toolbar-btn" id="toggle-points" title="显示/隐藏兴趣点">
-            <img src="../../../../assets/tag.png" alt="兴趣点">
-        </button>
-        <button class="toolbar-btn" id="toggle-fullscreen" title="全屏">
-            <img src="../../../../assets/full-screen.png" alt="全屏">
-        </button>
-        <button class="toolbar-btn" id="jump-to-start" title="回到顶部">
-            <img src="../../../../assets/jump-to-start.png" alt="回到顶部">
-        </button>
-        <button class="toolbar-btn" id="jump-to-end" title="跳转到末尾">
-            <img src="../../../../assets/jump-to-end.png" alt="跳转到末尾">
-        </button>
-        <button class="toolbar-btn" id="go-back" title="返回上一页">
-            <img src="../../../../assets/back-icon.png" alt="返回">
-        </button>
+        </div>
+<div class="image-wrapper" data-image-id="3">
+            <img srcset="../../../assets/responsive/4686e8d0d4ebb13c8db0-1200.webp 1200w, assets/Input.png 1500w" sizes="120.00vh" src="assets/Input.png" alt="长图3" class="long-image">
+            <button type="button" class="interest-point" style="left: 20%; top: 3%;" data-note="空间界面的一大特征是与具身交互、多模态输入的高度融合，这意味着UI设计师需要从多维度去思考用户怎么与UI交互，UI怎么在多方面下给用户提供反馈，这奠定了后续一切设计的基础。我的开发精力有限，所以只选择了“注视”和“手柄”（辅以手势控制和Debug用的键鼠操作）作为输入方式。根据Meta提供的应用设计指引，需要明确应用符合的交互场合，这一页的内容就是作出这一声明。" data-label="多模态输入" data-label-en="Multimodal input" data-image-id="3" data-note-en="Spatial interfaces bring bodily movement and multiple forms of input together. Every design decision depends on how people act on the interface and how it responds across those channels. With limited development time, I focused on gaze and controllers, with hand gestures as a supplement and a keyboard and mouse for debugging. Meta’s design guidance asks developers to specify where the UI will be used. This page sets out that context."></button>
+        </div>
+<div class="image-wrapper" data-image-id="4">
+            <img srcset="../../../assets/responsive/5377ab71632817646057-800.webp 800w, assets/Color%20Palette.png 1000w" sizes="80.00vh" src="assets/Color Palette.png" alt="长图4" class="long-image">
+            <button type="button" class="interest-point" style="left: 25%; top: 3%;" data-note="色彩在整个实验过程中一直处于两个极端，要么是饱和度较高的拟真界面（模拟现实环境），要么是低饱和度的扁平化界面（模拟工具属性）。在初期的小样本实验当中，发现了两类界面对于专业/业余人群的吸引力差异，以及对于体验中沉浸感的差异。最终，我认为扁平化界面更符合本项目的空间界面的需求：将UI的工具属性和与现实区分的作用发挥出来（在后续的横向比较环节中，我发现这是虚拟现实应用的普遍做法，尤其是AR应用），尽可能降低UI在整个沉浸式活动、用户设计启发与实践、工作流环境活动的存在感。" data-label="色彩实验" data-label-en="Colour tests" data-image-id="4" data-note-en="My experiments swung between two extremes, saturated, realistic interfaces that echoed the surroundings and muted, flat interfaces that looked like tools. Early small-scale tests revealed differences in what appealed to professionals and amateurs, and in how immersed they felt. I chose a flat interface so the tools would stand apart from the environment. I later found this was common in VR, especially in AR. I wanted the UI to interfere as little as possible with immersion, design inspiration and the flow of work."></button>
+<button type="button" class="interest-point" style="left: 25%; top: 6%;" data-note="制定“轻UI”的整体设计方针后，中性色作为主题色的方案便自然诞生。在此基础上，我添加了两个高差异的色彩作为装饰色，以提升UI的视觉吸引力的同时，尽可能避免颜色污染加剧虚拟现实体验的视觉疲劳感。" data-label="主题色" data-label-en="Palette" data-image-id="4" data-note-en="Once I decided to keep the UI light, a neutral palette came naturally. I added two contrasting accent colors to draw the eye without making the visual fatigue of VR worse."></button>
+        </div>
+<div class="image-wrapper" data-image-id="5">
+            <img srcset="../../../assets/responsive/6832a391a572b5cf5786-800.webp 800w, assets/Typography.png 1000w" sizes="80.00vh" src="assets/Typography.png" alt="长图5" class="long-image">
+            <button type="button" class="interest-point" style="left: 25%; top: 3%;" data-note="英文字体选择上，我在小样本实验中发现衬线字体在虚拟现实环境中识别难度较高，往往需要比衬线字体大30%才能保证识读与满足视觉效果，最终我仅在主标题上使用了衬线字体，而主内容使用单一无衬线字体方便内容识别。中文显示上，衬线字体的问题更加明显且严重，所以所有中文内容都使用单一无衬线字体用于内容呈现。" data-label="字体选择" data-label-en="Typefaces" data-image-id="5" data-note-en="In my small VR study, English serif type was harder to read. I often had to increase its size by about 30% to make it legible and get the look I wanted. I kept serifs for the main heading and used one sans serif for the body. The problem was more pronounced in Chinese, so all Chinese text uses a sans serif."></button>
+<button type="button" class="interest-point" style="left: 25%; top: 6%;" data-note="通常，UI组件库会提供一个字阶参考。但在空间界面上我发现这并不可控——在空间界面中，用户与界面的距离是不可控的，UI界面并不会与用户保持在一个稳定的距离，尤其是浮动面板界面的情况下，用户会选择将浮动面板像便签一样随处安放，查看面板内容也会根据不同情况选择主动靠近界面或者将界面拉近——而至于怎么做上展现的个体差异又非常大。我没找到一个合适的规定字阶的方法，所以没有在这部分对字阶作规定。" data-label="字阶" data-label-en="Type scale" data-image-id="5" data-note-en="UI libraries usually suggest a type scale. In a spatial interface, I couldn’t control how far a person stood from the text. People placed floating panels around them like sticky notes, then leaned in or pulled a panel closer to read. The variation was too great to prescribe a scale here."></button>
+<button type="button" class="interest-point" style="left: 25%; top: 9%;" data-note="我想到的一个方法是规定一个默认交互距离，然后用响应式的方式（或者相对数值）来调整字阶——根据用户与界面的距离调整界面的内容大小，实测下来效果并不好，因为近大远小的心理模型会被这个功能破坏，反而造成了更多的困惑。" data-label="阅读距离" data-label-en="Distance" data-image-id="5" data-note-en="I tried setting a default interaction distance and scaling the type in proportion to the distance between the user and the panel. In practice it was confusing. People expected things to look bigger as they came closer and smaller as they moved away."></button>
+        </div>
+<div class="image-wrapper" data-image-id="6">
+            <img srcset="../../../assets/responsive/49a6a0923719150ced95-800.webp 800w, assets/Misc..png 1000w" sizes="80.00vh" src="assets/Misc..png" alt="长图6" class="long-image">
+            <button type="button" class="interest-point" style="left: 25%; top: 9%;" data-note="圆角的量同样面临字阶的问题，不作赘述。这里我选择了一个相对保守的圆角量，仅为方便设计使用，仅供参考。" data-label="圆角" data-label-en="Corners" data-image-id="6" data-note-en="The same problem applies to corner radii. I chose a fairly modest radius for convenience while designing. Treat it as a reference."></button>
+<button type="button" class="interest-point" style="left: 25%; top: 9%;" data-note="阴影用于增添UI的“物品立体感”是空间界面的常见做法。而阴影的响应式设计在设计之初就已经敲定，在AR应用场景下，这显著地提高了用户对于UI方位的感知能力。" data-label="阴影" data-label-en="Shadows" data-image-id="6" data-note-en="Shadows often give spatial controls the presence of physical objects. I planned for responsive shadows from the start. In AR they made it much easier for users to tell where the UI was in space."></button>
+        </div>
+<div class="image-wrapper" data-image-id="7">
+            <img srcset="../../../assets/responsive/b350ce2d64fd50a2b539-3520.webp 3520w, ../../../assets/responsive/b350ce2d64fd50a2b539-4400.webp 4400w" sizes="352.00vh" src="assets/Templates.png" alt="长图7" class="long-image">
+            <button type="button" class="interest-point" style="left: 5%; top: 9%;" data-note="这部分是对我实际应用中的应用倒推得来的界面模板。我在总结的时候发现，空间界面无法像平面界面那样轻松在平面上呈现。平面界面的情况下，大部分的视觉元素尽管存在层级，但视觉上是以“平面”的形式存在，而空间界面中，视觉元素的层级关系是“立体”的，其存在“Z轴”距离（还会因为用户的交互活动改变，比如从侧面看界面，这在平面上是不可想象的），而这一点很难在平面上进行转述表达。我简化了“Z轴”概念，用图例结合说明的方式表明界面的层级关系。" data-label="界面模板" data-label-en="Templates" data-image-id="7" data-note-en="I worked backwards from the application to make these interface templates. It was hard to show them on a flat page. A conventional interface can have many visual layers on the same plane. A spatial interface also has depth, and much of its visual hierarchy depends on that third axis."></button>
+<button type="button" class="interest-point" style="left: 5%; top: 12%;" data-note="实际上这里展现的界面图示情况与现实的情况不符，从硬件角度看，界面在左右眼上显示的UI是不同的，但这里为了图示的直观性，我选择将左右眼的UI显示在同一页面上，但这就牺牲了一些基于立体感构建的设计元素，好在在这个场景中并不多。图示的比例也与实际的视角度（FOV）有差异，我原本想使用机内截图，但在平面呈现上严重鱼眼变形，并不直观。顺便一提，作为背景图的内容来自于一张Google Earth的机内截图" data-label="双眼视差" data-label-en="Stereo view" data-image-id="7" data-note-en="The headset shows a different view to each eye. I combined them here for clarity, losing a few depth cues along the way. The proportions also differ from the actual field of view. I tried capturing the view in the headset, but the fisheye distortion made it hard to read. The background in this illustration is a headset capture from Google Earth."></button>
+        </div>
+<div class="image-wrapper" data-image-id="8">
+            <img srcset="../../../assets/responsive/e5f19a4cbd7d0f78c91c-5600.webp 5600w, ../../../assets/responsive/e5f19a4cbd7d0f78c91c-7000.webp 7000w" sizes="560.00vh" src="assets/Components.png" alt="长图8" class="long-image">
+            <button type="button" class="interest-point" style="left: 4%; top: 9%;" data-note="相对来说，组件的平面呈现则简单得多，因为其大多基于Float-Panel设计，也就是三维空间内的二维内容。与界面部分不同，这部分并不是所有样式的控件都有被使用，仅作呈现之用。" data-label="浮动面板" data-label-en="Panels" data-image-id="8" data-note-en="Components were easier to show on the page. Most live on floating panels, with two-dimensional content in three-dimensional space. I’ve included some control styles here just to illustrate the possibilities, even though the application didn’t use all of them."></button>
+<button type="button" class="interest-point" style="left: 4%; top: 12%;" data-note="再次聊到规格的问题，我对被试者（n=32）进行了调查，发现用户对于空间界面的控件规格并不敏感，因为他们可以自由在空间中管理界面与他们的空间关系——太大就放远点，太小了就拉近些。顶多会在刚刚进入虚拟现实环境的时候花少许时间调整空间关系——我称之为“桌面整理”。不过用户反而在Panel内会关注控件之间的相对关系，以及在不可控HUD上对控件的大小有要求，而被问到关于大小的偏好，又呈现了较大的个体偏好差异。" data-label="控件尺寸" data-label-en="Sizing" data-image-id="8" data-note-en="I surveyed 32 participants about sizing. They paid little attention to the exact dimensions of controls because they could move the UI away if it felt too big or pull it closer if it felt too small. Some spent a moment arranging their space when they entered VR. I think of it as tidying a desk. They cared more about relative sizes within a panel, though individual preferences for controls on a heads-up display varied widely."></button>
+        </div>
+<div class="image-wrapper" data-image-id="9">
+            <img src="assets/UpdateLog.png" alt="长图9" class="long-image">
+
+        </div>
+<div class="image-wrapper" data-image-id="10">
+            <img srcset="../../../assets/responsive/5d8b4cfe489324532065-1200.webp 1200w, assets/End.png 1500w" sizes="120.00vh" src="assets/End.png" alt="长图10" class="long-image">
+
+        </div></div>
     </div>
-
-    <!-- 浮窗 -->
-    <div class="note-popup">
-        <div class="note-content"></div>
-        <button class="close-btn">×</button>
+    <div class="info-container">
+        <div class="info-panel">
+            <h2 class="photo-title" data-en="ShadowPlay VR UI Design">ShadowPlay VR UI Design</h2>
+            <div class="work-meta"><time datetime="2025-01-11">2025.01.11</time></div>
+            <div class="description-container">
+<p class="photo-description"><strong>ShadowPlayVR 系列项目UI组件库，基于 PCVR/AR-MR 应用场景设计</strong></p>
+            </div>
+            <div class="photo-tags"><span class="tag" data-en="Design">设计</span>
+<span class="tag">设计研究</span>
+<span class="tag" data-en="VR System Design">虚拟现实系统设计</span>
+<span class="tag" data-en="UI Design">UI设计</span></div>
+        </div>
     </div>
+</div>
+<div class="toolbar" id="toolbar">
 
-    <script src="../../../../scripts/script.js"></script>
-    <script src="../../../../scripts/scroll.js"></script>
+    <button type="button" id="jump-to-start"></button>
+    <input type="range" id="slide-seek" min="0" max="1000" value="0">
+    <button type="button" id="jump-to-end"></button>
+    <button type="button" id="toggle-points" aria-controls="frame-comment"></button>
+    <button type="button" id="slide-zoom"></button>
+    <button type="button" id="toggle-fullscreen"></button>
+</div>
+<aside class="note-popup" id="frame-comment" hidden>
+    <div class="note-tabs"></div>
+    <p class="note-content" aria-live="polite"></p>
+</aside>
+</div>
+<script type="module" src="../../../scripts/script.js"></script>
 </body>
 </html>

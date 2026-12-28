@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me - Cids' Park</title>
+    <title>About Me — Cids' Park</title>
     <link rel="stylesheet" href="styles/components.css">
-    <link rel="stylesheet" href="styles/about.css">
+    <link rel="stylesheet" data-page-style href="styles/about.css">
     <!-- Favicon 配置 -->
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -14,140 +14,75 @@
     <meta name="msapplication-TileColor" content="#ffffff">
 </head>
 <body class="about-page">
-
-    <!-- 自我介绍内容 -->
-    <div class="about-container">
-        <!-- 左侧：照片和姓名区 -->
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="portfolio.html">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="about.html" aria-current="page">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="about">
+    <main class="about-container">
         <div class="about-left">
-            <div class="profile-card">
-                <!-- 桌面端头像 -->
-                <img src="assets/aboutme/portrait.png" alt="Profile Image" class="about-profile-image desktop-profile">
-                <!-- 移动端头像 -->
-                <img src="assets/aboutme/mobile-portrait.png" alt="Profile Image" class="about-profile-image mobile-profile">
-                
-                <!-- 姓名区 -->
-                <div class="name-section">
-                    <h1>Yat-Hou Cids Ho</h1>
-                    <h2>何逸豪 Yihao He</h2>
-                    <p>Interactive Media Art Designer, HCI Researcher, VR Addict.</p>
+            <img srcset="assets/responsive/bd5a29c12cf41573c4af-256.webp 256w, assets/responsive/bd5a29c12cf41573c4af-480.webp 480w, assets/responsive/bd5a29c12cf41573c4af-800.webp 800w" sizes="(max-width: 700px) 34vw, min(36vw, 416px)" src="assets/aboutme/portrait.png" alt="何逸豪" class="about-profile-image" width="1225" height="1838">
+        </div>
+        <div class="about-right">
+            <div class="language-switcher">
+                <button type="button" id="languageToggle" aria-controls="language-options" aria-label="选择语言" aria-expanded="false"></button>
+                <div id="language-options" hidden>
+                    <button type="button" data-lang="zh-Hans" lang="zh-Hans">简体中文</button>
+                    <button type="button" data-lang="zh-Hant" lang="zh-Hant">繁體中文</button>
+                    <button type="button" data-lang="en" lang="en">English</button>
                 </div>
-
-                <!-- 联系方式 -->
-                <div class="contact-section">
+            </div>
+            <div class="identity">
+                <h1><small>Yat-Hou</small> Cids <em>Ho</em></h1>
+                <p class="byline">何逸豪 <span>Yihao He</span></p>
+            </div>
+            <div class="intro">
+                <p class="tagline">Interactive Media Art Designer, HCI Researcher, VR Addict.</p>
+                <h2 data-key="aboutMe"></h2>
+                <p data-key="aboutMeText"></p>
+                <div class="about-links">
+                    <h2 data-key="CV"></h2>
+                    <p data-key="cVList"></p>
+                </div>
+            </div>
+            <div class="profile-details">
+                <details>
+                    <summary data-key="researchInterest"></summary>
+                    <p data-key="researchInterestText"></p>
+                </details>
+                <details open>
+                    <summary data-key="projectExperience"></summary>
+                    <ol data-key="projectExperienceList"></ol>
+                </details>
+                <details>
+                    <summary data-key="publications"></summary>
+                    <ol data-key="publicationsList"></ol>
+                </details>
+                <details>
+                    <summary data-key="educations"></summary>
+                    <div data-key="educationsText"></div>
+                </details>
+                <details>
+                    <summary data-key="skills"></summary>
+                    <div data-key="skillsText"></div>
+                </details>
+                <details>
+                    <summary data-key="awards"></summary>
+                    <ul data-key="awardsList"></ul>
+                </details>
+                <section class="contact-details">
                     <h3>Contact Me</h3>
                     <p>Email: <a href="mailto:hocids@tongji.edu.cn">hocids@tongji.edu.cn</a></p>
                     <p>Tel: +852 5223 4424; +86 156 2767 7007</p>
-                </div>
-
-                <!-- 语言切换按钮 -->
-                <div class="language-switcher">
-                    <button onclick="window.switchLanguage('en')">EN</button>
-                    <button onclick="window.switchLanguage('zh-Hans')">简</button>
-                    <button onclick="window.switchLanguage('zh-Hant')">繁</button>
-                </div>
+                </section>
             </div>
         </div>
-
-            <!-- 导航栏 -->
-
-            <header>
-                <nav id="navbar" class="top-navbar">
-                    <div class="nav-links">
-                        <a href="index.html" class="nav-item">Prologue</a>
-                        <a href="portfolio.html" class="nav-item">Mass. Whims</a>
-                        <a href="about.html" class="nav-item">About</a>
-                        <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-                    </div>
-                </nav>
-            </header>
-
-        <!-- 右侧：文字内容 -->
-        <div class="about-right">
-
-            <!-- 关于我 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="aboutMe"></h2>
-                </div>
-                <div class="content-text">
-                    <p data-key="aboutMeText"></p>
-                </div>
-            </div>
-            
-            <!-- CV -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="CV"></h2>
-                </div>
-                <div class="content-text">
-                    <p data-key="cVList"></p>
-                </div>
-            </div>            
-
-            <!-- 研究兴趣 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="researchInterest"></h2>
-                </div>
-                <div class="content-text">
-                    <p data-key="researchInterestText"></p>
-                </div>
-            </div>
-
-            <!-- 教育背景 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="educations"></h2>
-                </div>
-                <div class="content-text">
-                    <p data-key="educationsText"></p>
-                </div>
-            </div>
-
-            <!-- 技能 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="skills"></h2>
-                </div>
-                <div class="content-text">
-                    <div data-key="skillsText"></div>
-                </div>
-            </div>
-
-            <!-- 出版物 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="publications"></h2>
-                </div>
-                <div class="content-text">
-                    <ul data-key="publicationsList"></ul>
-                </div>
-            </div>
-
-            <!-- 项目经验 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="projectExperience"></h2>
-                </div>
-                <div class="content-text">
-                    <ul data-key="projectExperienceList"></ul>
-                </div>
-            </div>
-
-            <!-- 奖项 -->
-            <div class="content-row">
-                <div class="content-title">
-                    <h2 data-key="awards"></h2>
-                </div>
-                <div class="content-text">
-                    <ul data-key="awardsList"></ul>
-                </div>
-                <br><br><br>
-            </div>
-        </div>
-    </div>
-
-    <!-- 脚本 -->
-    <script type="module" src="scripts/script.js"></script>
+    </main>
+</div>
+<script type="module" src="scripts/script.js"></script>
 </body>
 </html>

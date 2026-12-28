@@ -1,61 +1,51 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Designing Interactive Media Art to Empower Embedded Culture's Practitioner</title>
-    <!-- 引入 favicon -->
     <link rel="stylesheet" href="../../../../styles/components.css">
-    <link rel="stylesheet" href="../../../../styles/blog.css">
+    <link rel="stylesheet" data-page-style href="../../../../styles/blog.css">
+
     <link rel="icon" type="image/png" href="../../../../assets/favicon.png">
     <link rel="apple-touch-icon" href="../../../../assets/favicon.png">
     <link rel="manifest" href="../../../../assets/site.webmanifest">
 </head>
 <body class="blog-page">
-    <div class="blog-container">
-        <button class="back-button">
-            <img src="../../../assets/back-icon.png" alt="返回" class="back-icon">
-            返回
-        </button>
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="blog" data-en="Designing Interactive Media Art to Empower Embedded Culture's Practitioner">
 
-        <!-- 右上角导航栏 -->
-        <header>
-            <nav id="navbar" class="top-navbar">
-                <div class="nav-links">
-                    <a href="../../../../index.html" class="nav-item">Prologue</a>
-                    <a href="../../../../portfolio.html" class="nav-item active">Mass. Whims</a>
-                    <a href="../../../../about.html" class="nav-item">About</a>
-                    <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-                </div>
-            </nav>
-        </header>
-        <!-- Banner 区 -->
-        <div class="blog-banner">
-            <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
-            <div class="banner-caption">
+<div class="blog-container">
+    <button id="back-button" class="back-button">
+    <img src="../../../../assets/back-icon.png" alt="返回" class="back-icon"> 返回
+</button>
+    <div class="blog-banner">
+        <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
+        <div class="banner-caption"></div>
+    </div>
+    <div class="blog-content-wrapper">
+        <div class="blog-header">
+            <h1 class="blog-title" data-en="Designing Interactive Media Art to Empower Embedded Culture's Practitioner">Not Just a Gimmick: A Preliminary Study on Designing Interactive Media Art to Empower Embedded Culture's Practitioner <br> 通过设计交互媒体艺术赋能传统文化实践者</h1>
+            <h4 class="blog-subtitle">First release at <a href="https://doi.org/10.1145/3681756.3697872">SIGGRAPH Asia 2024</a></h4>
+        </div>
+        <div class="blog-author">
+            <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
+            <div class="author-info">
+                <p class="author-name">Cids Ho</p>
+                <p class="author-bio">总集性质的用户体验研究</p>
             </div>
         </div>
-
-        <!-- 博客内容容器 -->
-        <div class="blog-content-wrapper">
-            <div class="blog-header">
-                <h1 class="blog-title">Not Just a Gimmick: A Preliminary Study on Designing Interactive Media Art to Empower Embedded Culture's Practitioner <br> 通过设计交互媒体艺术赋能传统文化实践者</h1>
-                <h4 class="blog-subtitle">First release at <a href="https://doi.org/10.1145/3681756.3697872">Siggraph Asia 2024</a></h4>
-            </div>
-
-            <!-- 作者信息 -->
-            <div class="blog-author">
-                <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
-                <div class="author-info">
-                    <p class="author-name">Cids Ho</p>
-                    <p class="author-bio">总集性质的用户体验研究</p>
-                </div>
-            </div>
-
-            <div class="blog-content">
-                <div class="blog-text">
-
-                    <p><strong>Abstract</strong></p>
+        <div class="blog-content">
+            <div class="blog-text">
+<p><strong>Abstract</strong></p>
                     <p><strong>摘要</strong></p>
 
                     <p>Interactive Media Art (IMA) offers a promising avenue for preserving and promoting cultural heritage by engaging audiences through immersive experiences. However, its potential to support the creation of cultural content and empower practitioners has been largely underutilized. Taking shadow puppetry, a traditional art form often featured in IMA, as a cut point to examine how current IMA practices can be reimagined to better serve the needs of cultural custodians, this paper adopting a practitioner-centered design approach, aim to develop IMA content that not only showcases traditional art but also supports its sustainable innovation and development. While our research is still in its early stages, short-term experiments suggest that IMA can serve as an effective tool for creative support, assisting artists in producing their work. The long-term impact of these systems on artistic output remains to be explored.</p>
@@ -63,8 +53,8 @@
                     <p>交互媒体艺术（IMA）通过沉浸式体验吸引观众，为保存和推广文化遗产提供了一条有前景的途径。然而，其支持文化内容创作和赋能从业者的潜力在很大程度上尚未被充分利用。以皮影戏这一经常在交互媒体艺术中出现的传统艺术形式为切入点，本文探讨了如何重新构想当前的交互媒体艺术实践，以更好地满足文化守护者的需求。通过采用以从业者为中心的设计方法，我们旨在开发不仅展示传统艺术，还支持其可持续创新和发展的交互媒体艺术内容。虽然我们的研究仍处于早期阶段，但短期实验表明，交互媒体艺术可以作为创意支持的有效工具，协助艺术家创作作品。这些系统对艺术创作的长期影响仍有待探索。</p>
 
                     <li><strong>Keywords:</strong>Interactive Media Art, Cultural Heritage Preservation, User Experience Study</li>
-                    <li><strong>关键词:</strong>交互媒体艺术, 文化遗产保存, 用户体验研究</li>
-                  
+                    <li><strong>关键词：</strong>交互媒体艺术，文化遗产保存，用户体验研究</li>
+
                     <p><strong>Introduction</strong></p>
                     <p><strong>引言</strong></p>
 
@@ -87,9 +77,9 @@
                     <li>实地研究：从业者与设计师需求不匹配</li>
 
                     <p>We began by exploring shadow puppetry, a theme often integrated into IMA, and examined the creative experiences of shadow puppet artists. We interviewed three distinct groups of artists, totaling 14 individuals, all of whom had previously collaborated with new media art design teams. Without delving into specific design details, we focused on the roles these artists played, their level of involvement, and their experiences in these new media projects. From a sustainability perspective, we explored the impact of new media art on their practices and sought their views on its influence and application to traditional art forms. </p>
-                    
+
                     <p>我们首先探索了皮影戏这一经常被整合到交互媒体艺术中的主题，并研究了皮影戏艺术家的创作体验。我们采访了三个不同的艺术家群体，共14人，他们都曾与新媒体艺术设计团队合作过。在不深入具体设计细节的情况下，我们关注这些艺术家所扮演的角色、参与程度以及他们在这些新媒体项目中的体验。从可持续性的角度，我们探讨了新媒体艺术对他们实践的影响，并寻求他们对其对传统艺术形式的影响和应用的看法。</p>
-                    
+
                     <p>The results indicate that the influence between IMA and traditional art is minimal. IMA outputs are frequently disconnected from their cultural roots, a misalignment often attributed to differing priorities between practitioners and designers. Designers typically prioritize how traditional art is received by a broader audience, which often leads to the sacrifice of traditional art's core essence during adaptation to new media formats, such as in the design of interaction methods, to cater to wider user preferences. Consequently, traditional art's visual concepts are conveyed, but its core essence is significantly compromised. For traditional artist communities, many IMA projects aim to address the lack of attention toward traditional art. However, this is only one aspect of the decline of cultural heritage art. The disappearance of the practitioner communities and the long-term stagnation of techniques, which are the root sustainability issues threatening traditional art forms, are rarely addressed by researchers. Moreover, projects that barely touch the surface of influencing the original theme quickly decay due to shifting designer interests and a lack of long-term support, leaving behind an "untouchable new media mess" for practitioners to manage. </p>
 
                     <p>结果表明，交互媒体艺术与传统艺术之间的影响是有限的。交互媒体艺术的输出经常与其文化根源脱节，这种不匹配通常归因于从业者和设计师之间优先事项的不同。设计师通常优先考虑传统艺术如何被更广泛的受众接受，这往往导致在适应新媒体格式过程中牺牲传统艺术的核心本质，例如在交互方法的设计中，以迎合更广泛的用户偏好。因此，传统艺术的视觉概念得以传达，但其核心本质却大大受损。对于传统艺术家社区而言，许多交互媒体艺术项目旨在解决对传统艺术关注不足的问题。然而，这只是文化遗产艺术衰退的一个方面。从业者社区的消失和技术的长期停滞，这些威胁传统艺术形式的根本可持续性问题，很少被研究人员关注。此外，那些几乎不触及影响原始主题表面的项目，由于设计师兴趣的转变和缺乏长期支持，很快就会衰退，留下一个"不可触碰的新媒体混乱"让从业者去管理。</p>
@@ -114,17 +104,17 @@
                     <p>在初步的小规模用户测试中，系统在效率和文化忠实度方面表现出色，从业者很容易适应并整合ShadowTroupe进入他们的现有工作流程。反馈表明，从业者认为这种新媒体是一种有价值的创意支持工具。他们称赞了通过IMA设计重现原创表演的复杂技术，但指出在一些细节上需要进一步改进。然而，我们认为评估系统对传统艺术内容生产的影响是长期目标。到本文撰写时，我们与从业者社区合作了四个月，通过实际应用不断完善系统。</p>
 
                     <div class="blog-image">
-                        <img src="1.png" alt="blog-image" class="lazy-load">
+                        <img srcset="../../../../assets/responsive/4d78e30134489adfe81f-480.webp 480w, ../../../../assets/responsive/4d78e30134489adfe81f-960.webp 960w, ../../../../assets/responsive/4d78e30134489adfe81f-1600.webp 1600w, ../../../../assets/responsive/4d78e30134489adfe81f-2400.webp 2400w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" src="1.png" alt="blog-image" class="lazy-load">
                     </div>
 
                     <p style="text-align: center;">Figure 1:	ShadowTroupe’s Integration into Basic Shadow Puppet Design Workflow Demonstration. </p>
                     <p style="text-align: center;">图1：ShadowTroupe融入基本皮影戏设计工作流程演示。</p>
 
                     <div class="blog-image">
-                        <img src="2.png" alt="blog-image" class="lazy-load">
+                        <img srcset="../../../../assets/responsive/d6243f518c6b796daf2b-480.webp 480w, ../../../../assets/responsive/d6243f518c6b796daf2b-960.webp 960w, ../../../../assets/responsive/d6243f518c6b796daf2b-1600.webp 1600w, ../../../../assets/responsive/d6243f518c6b796daf2b-2400.webp 2400w, 2.png 2765w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" src="2.png" alt="blog-image" class="lazy-load">
                     </div>
 
-                    <p style="text-align: center;">Figure 2:	ShadowTroupe’s Interaction Demonstration. Artist Utilize This System to Simulate Puppet Control Performance. See<a href="../../../design/spVR-Booklet/spVR-Booklet.html">Demo Booklet</a>and<a href="../../../design/spVR-interaction/interaction.html">Interaction Development</a>for more infomation.</p></p>
+                    <p style="text-align: center;">Figure 2:	ShadowTroupe’s Interaction Demonstration. Artist Utilize This System to Simulate Puppet Control Performance. See<a href="../../../design/spVR-Booklet/spVR-Booklet.html">Demo Booklet</a>and<a href="../../../design/spVR-interaction/interaction.html">Interaction Development</a>for more infomation.</p>
                     <p style="text-align: center;">图2：ShadowTroupe的交互演示。艺术家使用该系统模拟皮影木偶控制表演。详细见<a href="../../../design/spVR-Booklet/spVR-Booklet.html">图示</a>与<a href="../../../design/spVR-interaction/interaction.html">交互开发</a></p>
 
                     <p><strong>Conclusion</strong></p>
@@ -133,9 +123,7 @@
                     <p>This paper presents our initial reflections on the integration of new media art within traditional art, explores how IMA design can be incorporated into traditional art design workflows. Future research aims to reveal the long-term impact of new IMA designs on traditional art creation and technological innovation. We hope this shift in design thinking will engage the HCI research and IMA design communities, drawing attention to the needs of practitioners and encouraging sustainable support for cultural Practitioners. </p>
                     <p>本文介绍了我们对将新媒体艺术融入传统艺术的初步反思，探讨了如何将IMA设计融入传统艺术设计工作流程。未来的研究旨在揭示新IMA设计对传统艺术创作和技术的长期影响。我们希望这种设计思维的转变将吸引HCI研究和IMA设计社区的关注，引起对从业者需求的重视，并鼓励对文化从业者进行可持续的支持。</p>
 
-                </div>
-
-                <section class="blog-references">
+<section class="blog-references">
                     <h3 class="references-title">Ref.</h3>
                     <ol class="reference-list">
                         <li class="reference-item">
@@ -144,26 +132,22 @@
                         <li class="reference-item">Giaccardi, E. 2012. Heritage and social media: Understanding heritage in a participatory culture. Routledge.</li>
                         <li class="reference-item">Jones, S., and T. Yarrow. 2013. Crafting authenticity: An ethnography of conservation practice. Journal of Material Culture 18, 1, 3-26. DOI: https://doi.org/10.1177/1359183512474383.</li>
                         <li class="reference-item">Tost, L. P., and E. M. Champion. 2007, October. A critical examination of presence applied to cultural heritage. In The 10th annual international workshop on presence, 245-256.</li>
-                        <li class="reference-item">Warr, A., and E. O'Neill. 2005. Understanding design as a social creative process. In Proceedings of the 5th Conference on Creativity & Cognition, 118-127.</li>
+                        <li class="reference-item">Warr, A., and E. O'Neill. 2005. Understanding design as a social creative process. In Proceedings of the 5th Conference on Creativity &amp; Cognition, 118-127.</li>
                         <li class="reference-item">Foni, A. E., G. Papagiannakis, and N. Magnenat-Thalmann. 2010. A taxonomy of visualization strategies for cultural heritage applications. Journal on Computing and Cultural Heritage (JOCCH) 3, 1, 1-21. DOI: https://doi.org/10.1145/1805961.1805965.</li>
                     </ol>
                 </section>
-
-                <!-- 日期和标签区 -->
-                <div class="blog-footer">
-                    <p class="blog-date">2024年12月05日</p>
-                    <div class="blog-tags">
-                        <span class="tag">交互媒体艺术</span>
-                        <span class="tag">文化遗产保存</span>
-                        <span class="tag">用户体验研究</span>
-                    </div>
-                </div>
+            </div>
+            <div class="blog-footer">
+                <div class="blog-date work-meta"><time datetime="2024-12-05">2024.12.05</time></div>
+                <div class="blog-tags"><span class="tag" data-en="IMA">交互媒体艺术</span>
+<span class="tag" data-en="CHP">文化遗产保存</span>
+<span class="tag">用户体验研究</span>
+<span class="tag" data-en="Design">设计</span></div>
             </div>
         </div>
-    </div>  
-    
-    <!-- 脚本 -->
-    <script type="module" src="../../../../scripts/script.js"></script>
-    <script type="module" src="../../../../scripts/blog.js"></script>
+    </div>
+</div>
+</div>
+<script type="module" src="../../../../scripts/script.js"></script>
 </body>
 </html>

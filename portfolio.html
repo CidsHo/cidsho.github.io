@@ -3,109 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Cids' Park</title>
+    <title>Mass. Works — Cids' Park</title>
     <link rel="stylesheet" href="styles/components.css">
-    <link rel="stylesheet" href="styles/portfolio.css">
-    <!-- Favicon 配置 -->
+    <link rel="stylesheet" data-page-style href="styles/portfolio.css">
+    <link rel="stylesheet" data-page-style href="styles/exhibition.css">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
     <link rel="manifest" href="assets/site.webmanifest">
-    <meta name="msapplication-TileImage" content="assets/favicon.png">
-    <meta name="msapplication-TileColor" content="#ffffff">
 </head>
-<body class="portfolio-page">
-
-    <header>
-        <nav id="navbar" class="top-navbar">
-            <div class="nav-links">
-                <a href="index.html" class="nav-item">Prologue</a>
-                <a href="portfolio.html" class="nav-item active">Mass. Whims</a>
-                <a href="about.html" class="nav-item">About</a>
-                <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-            </div>
-        </nav>
-    </header>
-
-    <!-- 作品集内容 -->
-    <section class="portfolio-banner">
-        <div class="banner-content">
-            <h1>
-                <br>
-                <span class="char">M</span>
-                <span class="char">a</span>
-                <span class="char">s</span>
-                <span class="char">s</span>
-                <span class="char">.</span>
-                <span class="char">&nbsp;</span>
-                <span class="char">W</span>
-                <span class="char">h</span>
-                <span class="char">i</span>
-                <span class="char">m</span>
-                <span class="char">s</span>
-                <br>
-            </h1>
-
-            <!-- 搜索框 -->
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="Explore...">
-                <button id="search-button">Go</button>
-            </div>
-
-            <!-- 排序和筛选按钮 -->
-            <div class="filter-sort-options">
-                <div class="sort-options">
-                    <button id="sort-date-asc" class="sort-button">
-                        <img src="assets/sort-asc-icon.png" alt="Sort by Date (Ascending)" class="icon">
-                    </button>
-                    <button id="sort-date-desc" class="sort-button">
-                        <img src="assets/sort-desc-icon.png" alt="Sort by Date (Descending)" class="icon">
-                    </button>
-                </div>
-                <div class="filter-options">
-                    <button id="reset-filter" class="filter-button">
-                        <img src="assets/reset-icon.png" alt="Reset Filter" class="icon">
-                    </button>
-                    <button id="filter-photography" class="filter-button">
-                        <img src="assets/filter-photography-icon.png" alt="Photography" class="icon">
-                    </button>
-                    <button id="filter-design" class="filter-button">
-                        <img src="assets/filter-design-icon.png" alt="Design" class="icon">
-                    </button>
-                    <button id="filter-ideas" class="filter-button">
-                        <img src="assets/filter-ideas-icon.png" alt="Ideas" class="icon">
-                    </button>
-                    <button id="filter-star-icon" class="filter-button">
-                        <img src="assets/recommended-icon.png" alt="精选" class="icon">
-                    </button>
-                </div>
+<body class="portfolio-page" id="top">
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="portfolio">
+    <h1 class="page-name">Mass. Works</h1>
+    <div class="work-bar">
+        <h2 id="view-title" hidden>
+            <button class="title-ink" type="button">
+                <span id="view-name"></span>
+                <svg class="star-trail" viewBox="-119 0 119 16" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="comet" gradientUnits="userSpaceOnUse" x1="-117.5" y1="13" x2="0" y2="0">
+                            <stop stop-color="#ffcf36" stop-opacity="0"/>
+                            <stop offset=".46" stop-color="#ffcf36" stop-opacity=".48"/>
+                            <stop offset=".9" stop-color="#ffcf36"/>
+                            <stop offset="1" stop-color="#ffea92"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="title-stroke" d="M-117.5 13 C-83 13 -25 7 0 0"/>
+                    <g class="title-star">
+                        <path d="M0 -11C-2 -4 -3 -1 -11 2.7C-3 1 -2 2 -1 11C1 3 2 1 11 -1C2 -2 1 -3 0 -11Z"/>
+                    </g>
+                </svg>
+            </button>
+        </h2>
+        <div class="timeline-nav">
+            <div id="year-filter" role="group" hidden></div>
+            <nav id="subviews" hidden></nav>
+        </div>
+        <div class="work-controls">
+            <button id="dock-toggle" type="button" aria-expanded="false" aria-controls="views" aria-label="浏览作品"></button>
+            <nav id="views" aria-label="浏览作品"></nav>
+            <button id="sort-order" type="button"></button>
+        </div>
+        <div class="tools">
+            <!-- owner-access -->
+        </div>
+    </div>
+    <button type="button" id="languageToggle" aria-label="切换到英文"></button>
+    <main class="portfolio-container">
+        <div id="owner-links" hidden></div>
+        <div id="collection">
+            <div class="results">
             </div>
         </div>
-    </section>
-
-    <section id="portfolio" class="portfolio-section">
-        <div class="portfolio-container"> <!-- 新增外层容器 -->
-            <div class="portfolio-grid" id="portfolio-grid">
-                <!-- 图片卡片将通过 JavaScript 动态加载 -->
-            </div>
-            <div id="loading-more" style="display: none; text-align: center; padding: 20px;">
-                
-            </div>
-        </div>
-    </section>>
-
-    <!-- 底部提示 -->
-    <div id="bottom-tip" class="bottom-tip">
-        <p>没有更多了</p>
-    </div>
-
-    <!-- 浮动语言切换按钮 -->
-    <div class="language-switch">
-        <button id="languageToggle" class="language-btn">
-            <span class="lang-indicator">中</span>
-        </button>
-    </div>
-
-    <!-- 脚本 -->
-    <script type="module" src="scripts/script.js"></script>
+        <div id="loading-more" role="status" hidden></div>
+    </main>
+    <footer class="folio-foot">
+        <a href="#top" id="back-to-top" aria-label="返回顶部"></a></footer>
+</div>
+<script type="module" src="scripts/script.js"></script>
 </body>
 </html>
