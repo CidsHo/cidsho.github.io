@@ -1,37 +1,27 @@
-/* The document stays usable during navigation. The tail and star move as one
-   along the lower edge of the fixed header, outside the layout of #page. */
+/* A single stationary glint, delayed so cached pages never flash. */
 @media (scripting: enabled) {
-    body:has(> #page:not([aria-busy="false"]))::before,
     body:has(> #page:not([aria-busy="false"]))::after {
         content: "";
         position: fixed;
         z-index: 901;
         pointer-events: none;
         top: var(--nav-space);
-        left: 0;
-        width: clamp(84px, 16vw, 244px);
-        height: 2px;
-        translate: -100% -50%;
+        left: 50%;
+        width: 12px;
+        height: 12px;
         opacity: 0;
-        background: linear-gradient(90deg, transparent, #ffcf3652 46%, #ffcf36 86%, #fff3b5);
-        animation: page-comet 1.48s .16s cubic-bezier(.32,.06,.52,1) 4;
-    }
-    body:has(> #page:not([aria-busy="false"]))::after {
-        width: 16px;
-        height: 16px;
+        animation: page-pulse 1.3s ease-in-out .16s 4;
         translate: -50% -50%;
         background: #ffda60;
         clip-path: polygon(50% 0,59% 33%,68% 42%,100% 50%,68% 58%,59% 67%,50% 100%,41% 67%,32% 58%,0 50%,32% 42%,41% 33%);
     }
-    /* Before the entry module runs, a failed script must not spin forever. */
-    body:has(> #page[aria-busy="true"])::before,
+    /* Don't pulse indefinitely if the entry script fails to start. */
     body:has(> #page[aria-busy="true"])::after { animation-iteration-count: infinite; }
-    body.edition::before, body.edition::after { --nav-space: 8px; }
+    body.edition::after { --nav-space: 8px; }
 }
-@keyframes page-comet {
-    0% { transform: translateX(1vw); }
-    14%,75% { opacity: 1; }
-    100% { transform: translateX(99vw); opacity: 0; }
+@keyframes page-pulse {
+    0%, 100% { opacity: .22; }
+    50% { opacity: 1; }
 }
 
 /* Draw inside the reserved image box. No extra wrappers between a photograph
@@ -51,11 +41,7 @@
 @keyframes page-still { from, to { opacity: .85; } }
 @media (prefers-reduced-motion: reduce) {
     :root { --waiting-graphic: url('../assets/loading.svg#still'); }
-    body:has(> #page:not([aria-busy="false"]))::before,
-    body:has(> #page:not([aria-busy="false"]))::after {
-        animation-name: page-still;
-        transform: translateX(50vw);
-    }
+    body:has(> #page:not([aria-busy="false"]))::after { animation-name: page-still; }
     #page .field:not(.expanded) .waiting-image {
         animation: none;
         background: #20201f var(--waiting-graphic) center / min(38px, 76%) auto no-repeat;

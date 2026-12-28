@@ -124,6 +124,9 @@ html:has(#contact-panel[open]) { overflow: hidden; }
 #contact-panel .contact-profiles a { font-size: .96rem; gap: 5px; }
 .contact-profiles .line-icon { width: 14px; height: 14px; color: #ffcf36; }
 #contact-panel [role=status] { position: absolute; bottom: 9px; font-size: .82rem; color: #ffcf36; }
+#contact-panel .visually-hidden {
+    width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 @media (max-width: 390px) {
     #contact-panel { font-size: 1rem; }
     #contact-panel .contact-close { right: 23px; top: 18px; }

@@ -69,6 +69,8 @@ export function setupContact(header, edition) {
                 try {
                     await navigator.clipboard.writeText(value);
                     if (!copy.isConnected) return;
+                    // The checkmark confirms success visually. Keep the announcement for screen readers.
+                    status.classList.add('visually-hidden');
                     status.textContent = en ? 'Copied' : '已复制';
                     copy.replaceChildren(icon('check'));
                     setTimeout(() => copy.replaceChildren(icon('copy')), 1600);
@@ -79,6 +81,7 @@ export function setupContact(header, edition) {
                     const selection = getSelection();
                     selection.removeAllRanges();
                     selection.addRange(range);
+                    status.classList.remove('visually-hidden');
                     status.textContent = en ? 'Selected. Copy manually.' : '已选中，请手动复制';
                 }
                 clearTimeout(feedback);
