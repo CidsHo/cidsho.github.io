@@ -1,92 +1,131 @@
-/* 新的顶部导航栏样式 */
-.top-navbar {
-    position: absolute; /* 改为绝对定位而非固定定位 */
-    top: 10px;
-    right: 30px;
-    background-color: rgba(200, 200, 200, 0.8); /* 灰底 */
-    border-radius: 5px;
-    padding: 5px 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    z-index: 900; /* 稍微降低z-index */
-    backdrop-filter: blur(5px);
-    transition: transform 0.3s ease;
+/* The header stays in the document, including while the reader is open. */
+html { scroll-padding-top: var(--nav-space); }
+.site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 900;
+    display: grid;
+    place-items: center;
+    height: var(--nav-space);
+    background: #111;
 }
-
 .nav-links {
-    display: flex;
-    gap: 18px;
-}
-
-.nav-item {
-    color: #333; /* 黑字 */
-    text-decoration: none;
-    font-family: 'Anek Latin', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    padding: 5px 10px;
     position: relative;
-    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3.5vw, 54px);
+    font: 400 1.06rem 'Playfair Display', Georgia, serif;
 }
-
-/* 悬停效果 */
-.nav-item:hover {
-    color: white; /* 反色 */
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+    color: #c9c7c3;
+    text-decoration: none;
+    transition: color .2s;
 }
-
-/* 背景条覆盖效果 */
-.nav-item::before {
-    content: '';
+.nav-item[aria-current] { color: white; }
+.nav-item:hover { color: #ffcf36; }
+.nav-item:focus-visible { outline: 2px solid #ffcf36; outline-offset: 2px; }
+.nav-marker, .nav-links:not(:has(.nav-marker)) [aria-current]::after {
+    color: #ffcf36;
+    pointer-events: none;
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0; /* 初始高度为0 */
-    background-color: #333; /* 深色背景 */
-    z-index: -1;
-    transition: height 0.3s ease;
-    border-radius: 3px;
+}
+.nav-links:not(:has(.nav-marker)) [aria-current]::after { content: '<'; margin-left: .1em; left: 100%; }
+.nav-links:not(:has(.nav-marker)) .nav-item { position: relative; }
+.nav-marker { left: 0; transform: translateX(var(--mark)); }
+.nav-marker.ready { transition: transform .24s cubic-bezier(.22,.75,.27,1); }
+@media (max-width: 768px) {
+    .nav-links { width: min(90%, 430px); justify-content: space-between; gap: 0; font-size: clamp(.78rem, 3.55vw, 1rem); }
 }
 
-.nav-item:hover::before {
-    height: 100%; /* 悬停时扩展至全高 */
+/* The star travels outside the envelope, leaving the full hit area unchanged. */
+.site-header > .contact-trigger .satellite {
+    width: 57px; height: 57px;
+    opacity: .76;
+    transition: opacity .24s;
 }
-
-/* 当前页面高亮 */
-.nav-item.active {
-    font-weight: 500;
+.site-header > .contact-trigger:is(:hover,:focus-visible) .satellite { opacity: 1; }
+.site-header > .contact-trigger .satellite ellipse { stroke-opacity: .16; }
+/* Contact lives outside the page being switched, like the main nav. */
+button.contact-trigger { background: none; font: inherit; border: 0; padding: 0; cursor: pointer; }
+.site-header > .contact-trigger {
+    position: absolute; inset-inline-end: max(12px, 3vw);
+    display: grid; place-items: center; width: 44px; height: 44px;
+    color: #c9c7c3; transition: color .2s;
 }
-
-.nav-item.active::before {
-    height: 2px; /* 当前页面底部有一个小条 */
+.site-header > .contact-trigger:hover, .site-header > .contact-trigger:focus-visible { color: #ffcf36; }
+.site-header > .contact-trigger .line-icon { width: 21px; height: 21px; stroke-width: 1.5; }
+@media (max-width: 768px) {
+    .site-header:has(> .contact-trigger) .nav-links { width: min(65%, 336px); }
 }
-
-/* 响应式调整 */
-@media screen and (max-width: 768px) {
-    .top-navbar {
-        position: fixed; /* 移动端改为固定定位 */
-        top: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        border-radius: 0;
-        padding: 5px 5px;
-        background-color: rgba(200, 200, 200, 0.95);
-        transform: translateY(0); /* 初始位置 */
-        transition: transform 0.3s ease;
-    }
-    
-    /* 隐藏状态（下滑时） */
-    .top-navbar.hidden {
-        transform: translateY(-100%); /* 向上移出屏幕 */
-    }
-    
-    .nav-links {
-        justify-content: space-around; /* 均匀分布 */
-        width: 100%;
-    }
-    
-    .nav-item {
-        font-size: 14px;
-        padding: 3px 6px;
-    }
+@media (max-width: 520px) {
+    .site-header:has(> .contact-trigger) .nav-links { justify-self: start; width: calc(100% - 90px); margin-left: 5%; }
+    .site-header > .contact-trigger { inset-inline-end: 6px; }
+}
+#edition-nav .contact-trigger { color: inherit; }
+#edition-nav .contact-trigger:hover { color: #ffcf36; }
+html:has(#contact-panel[open]) { overflow: hidden; }
+#contact-panel {
+    box-sizing: border-box;
+    width: min(408px, 100% - 32px);
+    max-width: none;
+    max-height: calc(100svh - 32px);
+    padding: clamp(20px, 6vw, 32px);
+    background: #191918;
+    color: #f4f2eb;
+    border: 1px solid #ffffff29;
+    border-radius: 22px;
+    box-shadow: 0 20px 80px #0008;
+    font: 400 1.1rem/1.4 'Anek Latin', sans-serif;
+    text-align: left;
+    user-select: text;
+}
+#contact-panel[open] {
+    transition: opacity .18s ease-out, transform .2s cubic-bezier(.2,.7,.24,1);
+}
+#contact-panel::backdrop {
+    background: #060606c9;
+    backdrop-filter: blur(6px);
+    transition: opacity .18s ease-out;
+}
+#contact-panel.closing {
+    opacity: 0;
+    transform: translateY(8px) scale(.985);
+    transition-duration: .16s;
+}
+#contact-panel.closing::backdrop { opacity: 0; transition-duration: .16s; }
+@starting-style {
+    #contact-panel[open] { opacity: 0; transform: translateY(8px) scale(.985); }
+    #contact-panel[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #contact-panel::backdrop { transition: none; }
+}
+#contact-name { margin: 0 36px 22px 0; color: inherit; font: 400 2.25rem/1.25 'Playfair Display', Georgia, serif; }
+#contact-name::after { content: '/'; margin-left: 4px; color: #ffcf36; }
+#contact-panel button, #contact-panel a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; min-height: 44px; gap: 14px; border: 0; background: none;
+    text-decoration: none; color: inherit; cursor: pointer;
+}
+#contact-panel button { width: 44px; color: #b5b4ae; margin-right: -10px; }
+#contact-panel .contact-close { position: absolute; right: 28px; top: 22px; }
+#contact-panel :is(a,button):hover { color: #ffcf36; }
+#contact-panel :focus-visible { outline: 2px solid #ffcf36; border-radius: 8px; }
+.contact-channel, .contact-profiles {
+    display: flex; justify-content: space-between; align-items: center; gap: 2px 8px;
+}
+.contact-channel { min-height: 54px; }
+.contact-channel a .line-icon { color: #afaea9; }
+.contact-profiles { flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid #ffffff1f; }
+#contact-panel .contact-profiles a { font-size: .96rem; gap: 5px; }
+.contact-profiles .line-icon { width: 14px; height: 14px; color: #ffcf36; }
+#contact-panel [role=status] { position: absolute; bottom: 9px; font-size: .82rem; color: #ffcf36; }
+@media (max-width: 390px) {
+    #contact-panel { font-size: 1rem; }
+    #contact-panel .contact-close { right: 23px; top: 18px; }
+    #contact-panel .contact-profiles a { font-size: .86rem; gap: 2px; }
 }

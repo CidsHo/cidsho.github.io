@@ -6,27 +6,17 @@
 
 .blog-page {
     background-color: #181D25;
-    background-image: url('../../../assets/texture.png');
+    background-image: url('../assets/responsive/eb7bf84b7e775a2dfa4a-1000.webp');
     background-repeat: repeat;
     background-size: 500px 500px;
     background-blend-mode: overlay;
     min-height: 100vh;
-    padding: 20px;
+    padding: var(--nav-space) 20px 20px;
     font-family: 'Anek Latin', 'Microsoft YaHei', sans-serif;
-    overflow-x: hidden;
+    overflow-wrap: anywhere;
 }
 
-.blog-container {
-    max-width: 1200px; /* 改为固定最大宽度 */
-    width: calc(100% - 40px); /* 保留响应式宽度 */
-    margin: 0 auto;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 40px 0; /* 调整内边距 */
-    position: relative; /* 新增定位上下文 */
-    overflow: visible;
-}
+
 
 .blog-content-wrapper {
     max-width: 760px;
@@ -130,7 +120,7 @@
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;
-    overflow: hidden; /* 防止内容溢出 */
+    position: relative;
 }
 
 .blog-content {
@@ -315,12 +305,6 @@
     background-color: #f0f0f0;
     padding: 5px 10px;
     border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.blog-tags .tag:hover {
-    background-color: #ffcc00;
 }
 
 .blog-references {
@@ -374,7 +358,7 @@
 @media (max-width: 768px) {
     .blog-page {
         background-color: #00000000;
-        background-image: url('../../../assets/texture-bg.png');
+        background-image: url('../assets/responsive/c2c5da53831c3315681c-1000.webp');
         padding: 0; /* 移除页面内边距 */
     }
 
@@ -398,17 +382,12 @@
         border-radius: 0;
         transform: none;
     }
-    .blog-title {
-        font-size: 24px;
-    }
+
 
     .blog-subtitle {
         font-size: 16px;
     }
 
-    .blog-text p {
-        font-size: 14px;
-    }
 
     .blog-footer {
         flex-direction: column;
@@ -528,7 +507,8 @@
 /* 修改折叠内容的样式，移除max-height限制 */
 .collapsible-content {
     overflow: hidden;
-    height: 0; /* 默认为0高度 */
+    height: 0;
+    visibility: hidden;
     opacity: 0;
     transition: height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
     padding: 0 20px;
@@ -537,7 +517,8 @@
 .collapsible-container.active .collapsible-content {
     padding: 20px;
     opacity: 1;
-    /* 高度将通过JavaScript动态设置 */
+    visibility: visible;
+    height: auto;
 }
 
 .collapsible-image {
@@ -563,4 +544,22 @@
     .collapsible-container.active .collapsible-content {
         padding: 15px;
     }
+}
+.blog-banner { margin-top: 0; }
+.blog-content-wrapper, .blog-text { min-width: 0; }
+.blog-text { font-size: var(--body-size); line-height: 1.55; }
+.blog-text p, .blog-text li { font-size: inherit; }
+.blog-title { font-size: var(--title-size); }
+.blog-text :is(img, video, canvas, iframe) { max-width: 100%; }
+.blog-text :is(img, video) { height: auto; }
+.blog-text pre, .blog-text table { max-width: 100%; overflow-x: auto; }
+.blog-text table { display: block; }
+.author-info, .collapsible-header h4 { min-width: 0; }
+.author-avatar { flex: none; }
+.blog-tags .tag { font-size: var(--tag-size); }
+@media (max-width: 768px) {
+    .blog-page { padding: var(--nav-space) 12px 12px; }
+    .blog-container { max-width: none; }
+    .blog-text :is(ol,ul):not(.reference-list) { padding-inline-start: 1.25em; }
+    .blog-title, .blog-subtitle { padding-inline: 0; }
 }

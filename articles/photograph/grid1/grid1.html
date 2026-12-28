@@ -1,79 +1,58 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>照片展示 - Cids' Personal Website</title>
+    <title>格子山道</title>
     <link rel="stylesheet" href="../../../styles/components.css">
-    <link rel="stylesheet" href="../../../styles/photo.css"> <!-- 照片展示页特有样式 -->
-    <!-- Favicon 配置 -->
+    <link rel="stylesheet" data-page-style href="../../../styles/photo.css">
+
     <link rel="icon" type="image/png" href="../../../assets/favicon.png">
     <link rel="apple-touch-icon" href="../../../assets/favicon.png">
     <link rel="manifest" href="../../../assets/site.webmanifest">
-    <meta name="msapplication-TileImage" content="assets/favicon.png">
-    <meta name="msapplication-TileColor" content="#ffffff">
 </head>
 <body class="photo-page">
-    <!-- 照片展示部分 -->
-    <section class="photo-container">
-    <header>
-        <nav id="navbar" class="top-navbar">
-            <div class="nav-links">
-                <a href="../../../index.html" class="nav-item">Prologue</a>
-                <a href="../../../portfolio.html" class="nav-item active">Mass. Whims</a>
-                <a href="../../../about.html" class="nav-item">About</a>
-                <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-            </div>
-        </nav>
-    </header>
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="photo" data-en="Grid">
 
-        <div class="photo-wrapper">
-            <img src="grid1.jpg" alt="照片标题" class="photo-image">
-            <div class="photo-info">
-                <h1 class="photo-title">格子山道其一 Grid 1</h1>
-                <div class="photo-tags">
-                    <span class="tag">炮台山，北角，香港，中国</span>
-                    <span class="tag">Fortress Hill, North Point, Hong Kong, China</span>
-                    <span class="tag">2023/02/05</span>
-                </div>
-                <p class="photo-description">格子山道其一</p>
-                <p class="photo-description">Grid 1</p>
-                <div class="photo-tags">
-                    <span class="tag">摄影</span>
-                </div>
-            </div>
-            <br><br>
+<section class="photo-container">
 
-
-            <img src="grid2.jpg" alt="照片标题" class="photo-image">
-            <div class="photo-info">
-                <h1 class="photo-title">格子山道其二 Grid 2</h1>
-                <div class="photo-tags">
-                    <span class="tag">炮台山，北角，香港，中国</span>
-                    <span class="tag">Fortress Hill, North Point, Hong Kong, China</span>
-                    <span class="tag">2023/02/05</span>
-                </div>
-                <p class="photo-description">格子山道其二</p>
-                <p class="photo-description">Grid 2</p>
-                <div class="photo-tags">
-                    <span class="tag">摄影</span>
-                </div>
-            </div>
-            <br>
+    <div class="photo-wrapper">
+        <img srcset="../../../assets/responsive/90eea45fde3bd39b6d7a-480.webp 480w, ../../../assets/responsive/90eea45fde3bd39b6d7a-960.webp 960w, ../../../assets/responsive/90eea45fde3bd39b6d7a-1600.webp 1600w, ../../../assets/responsive/90eea45fde3bd39b6d7a-2400.webp 2400w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" width="4210" height="4069" src="grid1.jpg" alt="格子山道其一 Grid 1" class="photo-image">
+        <div class="photo-info">
+            <h1 class="photo-title">格子山道其一 Grid 1</h1>
+            <div class="work-meta"><span class="work-place"><span lang="zh">炮台山，北角，香港，中国</span> <span lang="en">Fortress Hill, North Point, Hong Kong, China</span></span><time datetime="2023-02-05">2023.02.05</time></div>
+            <p class="photo-description">格子山道其一</p>
+<p class="photo-description">Grid 1</p>
+            <div class="photo-tags"><span class="tag" data-en="Photography">摄影</span>
+<span class="tag" data-en="Street">街景</span></div>
         </div>
-        <!-- 返回按钮 -->
-        <button id="back-button" class="back-button">
-            <img src="../../../assets/back-icon.png" alt="返回" class="back-icon">
-            返回
-        </button>
-    </section>
+        <br><br>
+        <img srcset="../../../assets/responsive/bd0cc48ffae27356425e-480.webp 480w, ../../../assets/responsive/bd0cc48ffae27356425e-960.webp 960w, ../../../assets/responsive/bd0cc48ffae27356425e-1600.webp 1600w, ../../../assets/responsive/bd0cc48ffae27356425e-2400.webp 2400w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" width="3802" height="3802" src="grid2.jpg" alt="格子山道其二 Grid 2" class="photo-image" loading="lazy">
+        <div class="photo-info">
+            <h1 class="photo-title">格子山道其二 Grid 2</h1>
+            <div class="work-meta"><span class="work-place"><span lang="zh">炮台山，北角，香港，中国</span> <span lang="en">Fortress Hill, North Point, Hong Kong, China</span></span><time datetime="2023-02-05">2023.02.05</time></div>
+            <p class="photo-description">格子山道其二</p>
+<p class="photo-description">Grid 2</p>
+            <div class="photo-tags"><span class="tag" data-en="Photography">摄影</span>
+<span class="tag" data-en="Street">街景</span></div>
+        </div>
 
-    <!-- 脚本 -->
-    <script type="module" src="../../../scripts/script.js"></script>
-    <script>
-        // 禁用右键菜单和复制功能
-        document.addEventListener('contextmenu', (e) => e.preventDefault());
-        document.addEventListener('copy', (e) => e.preventDefault());
-    </script>
+        <br>
+    </div>
+    <button id="back-button" class="back-button">
+    <img src="../../../assets/back-icon.png" alt="返回" class="back-icon"> 返回
+</button>
+</section>
+</div>
+<script type="module" src="../../../scripts/script.js"></script>
 </body>
 </html>

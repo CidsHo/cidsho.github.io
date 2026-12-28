@@ -1,358 +1,205 @@
-/* 基础样式 */
-body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    font-family: 'Anek Latin', 'Microsoft YaHei', sans-serif;
-    background-image: url('../../../assets/texture-bg.png');
-    background-repeat: repeat;
-    background-size: 500px 500px;
-    background-blend-mode: overlay;
-    user-select: none; /* 禁止文本选择 */
-}
-
-/* 滚动区域设置 */
-.scroll-area {
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    height: 100vh;
-    width: 100%;
-    position: fixed;
+/* The grip sits on the card, clear of marks near the edge of the artwork. */
+.reading [data-page=scroll] .sheet-tools {
+    position: relative;
     top: 0;
-    left: 0;
-    scrollbar-width: none; /* 隐藏Firefox滚动条 */
-    -ms-overflow-style: none; /* 隐藏IE滚动条 */
-    touch-action: pan-y; /* 只允许垂直平移，禁用水平手势 */
-    visibility: visible !important; /* 确保滚动区域始终可见 */
+    height: 30px;
+    align-items: center;
+    border-radius: var(--edge) var(--edge) 0 0;
 }
-
-.scroll-area::-webkit-scrollbar {
-    display: none; /* 隐藏Chrome/Safari滚动条 */
-}
-
-/* 容器 */
-.container {
-    display: inline-block;
-    height: 80vh;
-    margin: 10vh 20px 10vh 20px;
-    box-sizing: border-box;
-    position: relative;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    vertical-align: top;
-    transition: all 0.5s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-/* 多图容器样式 */
-.multi-image-container {
+.scroll-area {
     display: flex;
-    flex-direction: row;
-    height: 100%;
-    position: relative;
-}
-
-/* 图片包装器 */
-.image-wrapper {
-    height: 100%;
-    position: relative;
-    flex-shrink: 0; /* 防止图片被压缩 */
-    margin-right: 2px; /* 图片之间的间隔 */
-}
-
-/* 最后一张图片不需要右边距 */
-.image-wrapper:last-child {
-    margin-right: 0;
-}
-
-/* 长图样式 */
-.long-image {
-    height: 100%;
-    max-height: 80vh;
-    width: auto;
-    display: block;
-    pointer-events: none; /* 防止图片被拖拽 */
-}
-
-/* 兴趣点 */
-.interest-point {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    background-image: url('../../../assets/tag2.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    cursor: pointer;
-    transform: translate(-50%, -50%);
-    transition: all 0.3s ease;
-    z-index: 5; /* 确保在图片上方 */
-    filter: brightness(0) saturate(100%) invert(77%) sepia(40%) saturate(704%) hue-rotate(360deg) brightness(101%) contrast(107%); /* 将图片转换为黄色 */
-}
-
-.interest-point::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 24px;
-    height: 24px;
-    background: rgba(255, 204, 0, 0.6);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    animation: ripple 1.5s infinite;
-}
-
-@keyframes ripple {
-    0% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 0.6;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(3);
-        opacity: 0;
-    }
-}
-
-.interest-point:hover {
-    transform: translate(-50%, -50%) scale(1.3);
-    filter: brightness(0) saturate(100%) invert(77%) sepia(40%) saturate(704%) hue-rotate(360deg) brightness(101%) contrast(107%) drop-shadow(0 0 5px rgba(255, 204, 0, 0.5));
-}
-
-/* 信息容器 */
-.info-container {
-    display: inline-block;
-    vertical-align: top;
-    height: 80vh;
-    width: 350px;
-    margin: 10vh 20px 10vh 0;
-    background-color: #f9f9f9;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    white-space: normal;
-    transition: all 0.5s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-/* 信息面板 */
-.info-panel {
-    height: 100%;
-    padding: 20px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    overflow-y: hidden;
-}
-
-/* 照片标题 */
-.photo-title {
-    margin-top: 0;
-    margin-bottom: 16px;
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    color: #333;
-}
-
-/* 标签样式，从photo.html复制 */
-.photo-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.tag {
-    display: inline-block;
-    background-color: #f0f0f0;
-    color: #555;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 14px;
-    transition: all 0.3s ease;
-}
-
-.tag:hover {
-    background-color: #e0e0e0;
-}
-
-/* 作者信息 */
-.author-info {
-    margin: 15px 0;
-}
-
-/* 描述容器 */
-.description-container {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-right: 10px;
-    margin-bottom: 15px;
-}
-
-/* 照片描述 */
-.photo-description {
-    font-size: 16px;
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 12px;
-}
-
-/* 浮窗 */
-.note-popup {
-    display: none;
-    position: fixed;
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    max-width: 300px;
+    align-items: stretch;
     width: 100%;
-    opacity: 0;
-    transform: scale(0.9);
-    transition: all 0.3s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-.note-popup.active {
-    display: block;
-    opacity: 1;
-    transform: scale(1);
-}
-
-.note-content {
-    margin-bottom: 10px;
-    font-size: 16px;
-    color: #333;
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: none;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-    color: #666;
-    transition: color 0.3s ease;
-}
-
-.close-btn:hover {
-    color: #333;
-}
-
-/* 工具栏 - 简化并确保在所有设备上显示 */
-.toolbar {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background-color: rgba(255, 255, 255, 0.8);
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    z-index: 2000; /* 确保足够高的z-index */
-    cursor: move;
+    height: clamp(178px, var(--slide-height, 60svh), 72svh);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: #131312;
     user-select: none;
-    transition: box-shadow 0.3s ease, background-color 0.3s ease;
-    touch-action: none; /* 禁用所有浏览器默认的触摸操作 */
+    cursor: grab;
+}
+/* Keep the date, introduction and tags together on narrow portrait screens. */
+@media (max-width: 700px) and (orientation: portrait) {
+    .scroll-area { min-height: min(19rem, 50svh); }
+}
+.scroll-area:active { cursor: grabbing; }
+.scroll-area::-webkit-scrollbar { display: none; }
+.scroll-area .container, .multi-image-container, .scroll-area .image-wrapper {
+    height: 100%; flex: none;
+}
+.multi-image-container { display: flex; gap: 2px; }
+.scroll-area .image-wrapper { position: relative; }
+.long-image { height: 100%; width: auto; display: block; pointer-events: none; }
+.info-container {
+    flex: none;
+    width: min(410px,90%); height: 100%; container-type: size;
+    background: #1d1d1c;
+    color: #f6f3ec;
+}
+.reading .info-panel {
+    --quiet: #bcb8af; --meta-icon:#f1c453;
+    box-sizing: border-box;
+    display: flex; flex-direction: column;
+    padding: clamp(20px,7cqh,42px) clamp(20px,8cqw,38px);
+    height: 100%; overflow-y: auto; scroll-padding: 16px;
+    overflow-wrap: anywhere; scrollbar-width: thin; scrollbar-color:#ae995e transparent;
+    border-left: 1px solid #ffffff1c;
+    background: linear-gradient(138deg,#ffffff05,transparent 74%);
+}
+.info-container:first-child .info-panel {
+    border-left: 0;
+    border-right: 1px solid #ffffff1c;
+}
+.reading .info-panel > * { flex: none; }
+.reading .info-panel .work-meta {
+    order: -1; align-items:center;
+    margin: 0 0 clamp(14px,6cqh,30px);
+    letter-spacing: .06em; font-size:.86rem;
+}
+.reading .info-panel .work-meta .line-icon { display:none; }
+.reading .info-panel .work-meta > :is(time,.work-place) { display:block; }
+.reading .info-panel .work-meta::before {
+    content:''; width: 52px; height:16px; margin-right:-12px;
+    background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='16'%3E%3Cpath d='M1 12Q22 12 43 7M43 0Q43 7 51 7Q43 7 43 15Q43 7 35 7Q43 7 43 0' stroke='%23ffcf36' fill='%23ffcf36'/%3E%3C/svg%3E");
+}
+.reading .info-panel h2 {
+    margin: 0 0 .7em;
+    color: var(--ink); text-wrap: balance;
+    font: 400 clamp(1.55rem,8.5cqw,2.25rem)/1.17 var(--detail-type);
+}
+.info-panel a { color: var(--gold); }
+.info-panel img { max-width: 100%; }
+.info-panel .description-container {
+    color: #cecac2; font-size: .97rem; line-height: 1.85;
+    text-wrap: pretty; padding-bottom: 18px;
+}
+.info-panel .description-container :is(p,strong) { font-weight: 400; margin: 0; color: inherit; }
+.reading .info-panel .photo-tags {
+    margin: auto 0 0; padding-top: 16px;
+    border-top: 1px solid #ffffff1c; gap: 7px 15px;
+}
+@container (height < 320px) {
+    .reading .info-panel { padding: 14px 20px; }
+    .reading .info-panel .work-meta { margin-bottom: 7px; }
+    .reading .info-panel h2 { font-size:1.24rem; line-height:1.2; margin-bottom:.45em; }
+    .reading .info-panel .description-container { font-size:.86rem; line-height:1.5; padding-bottom:9px; }
+    .reading .info-panel .photo-tags { gap: 4px 10px; padding-top: 8px; }
+    .reading .info-panel .photo-tags .tag { font-size:.78rem; }
 }
 
-.toolbar.dragging {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    background-color: rgba(255, 255, 255, 0.95);
+/* Paper tags retain the original anchor and a generous transparent hit area. */
+.interest-point, .toolbar button, .note-tabs button {
+    display: inline-grid; place-items: center;
+    color: inherit; background: none; border: none;
+    font: inherit; padding: 0; cursor: pointer; touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.interest-point {
+    position: absolute; z-index: 1;
+    transform: translate(-50%,-50%);
+    width: 38px; height: 38px;
+}
+.interest-point .line-icon {
+    width: 28px; height: 28px; overflow: visible;
+    fill: #232320; fill-rule: evenodd; stroke: #fff5d8; stroke-width: .95;
+    filter: drop-shadow(0 2px 2px #0005);
+    transform-origin: 30% 50%; transform: rotate(39deg);
+    transition: transform .36s cubic-bezier(.18,1.6,.38,1), fill .2s, stroke .2s;
+}
+.interest-point[aria-pressed=true] .line-icon {
+    fill: #ffcf36; stroke: #3a2e13; transform: rotate(23deg) scale(1.06);
+}
+.interest-point:is(:hover,:focus-visible) .line-icon {
+    transform: rotate(-9deg) scale(1.1); fill: #ffdc75; stroke: #332709;
 }
 
-/* 工具栏手柄 */
-.toolbar-handle {
-    width: 18px;
-    height: 4px;
-    background-color: #ccc;
-    border-radius: 2px;
-    margin-right: 10px;
-    transition: background-color 0.3s ease;
+.interest-point[hidden], .toolbar [hidden], .note-popup[hidden] { display: none; }
+.toolbar {
+    display: flex; align-items: center;
+    padding: 8px clamp(8px, 1.8vw, 24px); gap: clamp(0px, .45vw, 9px);
+    color: #cdcac2;
 }
-
-.toolbar:hover .toolbar-handle {
-    background-color: #999;
+.toolbar button {
+    width: 44px; height: 44px; flex: none;
+    border-radius: 50%; transition: background .2s,color .2s;
 }
-
-.toolbar-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: all 0.3s ease;
-    background-color: transparent;
+.toolbar button:hover { color: white; background: #ffffff0f; }
+.toolbar .line-icon { width: 19px; height: 19px; }
+.toolbar button[aria-pressed=true] { color: var(--gold); }
+.toolbar #jump-to-end { margin-right: clamp(4px, 1.75vw, 26px); position: relative; }
+.toolbar #jump-to-end::after {
+    content: ''; position: absolute; right: calc(clamp(4px, 1.75vw, 26px) / -2); height: 16px; width: 1px;
+    background: #ffffff28;
 }
-
-.toolbar-btn:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-    transform: translateY(-2px);
+#slide-seek {
+    --read: 0%;
+    flex: 1; min-width: 0; width: 0; height: 38px; margin: 0;
+    appearance: none; cursor: ew-resize; touch-action: pan-y;
+    background: linear-gradient(to right, #ffcf36 var(--read), #fff3 var(--read)) center / 100% 2px no-repeat;
 }
-
-.toolbar-btn:active {
-    background-color: rgba(0, 0, 0, 0.1);
-    transform: translateY(0px) scale(0.95);
+#slide-seek::-webkit-slider-thumb {
+    appearance: none; height: 11px; width: 11px;
+    background: #ffda63; border-radius: 50%; box-shadow: 0 0 0 3px #1c1c1b;
 }
-
-.toolbar-btn img {
-    width: 24px;
-    height: 24px;
-    transition: transform 0.3s ease;
+#slide-seek::-moz-range-thumb { width: 11px; height: 11px; background: #ffda63; border: none; border-radius: 50%; }
+.note-popup {
+    display: flex; align-items: flex-start; gap: clamp(16px,3vw,36px);
+    margin: 0 clamp(16px, 3vw, 40px);
+    border-top: 1px solid #ffffff1c;
+    padding-block: 22px 26px;
 }
-
-.toolbar-btn:hover img {
-    transform: scale(1.1);
+.note-tabs { display: flex; flex-direction: column; gap: 1px; align-items: flex-start; }
+.note-tabs button {
+    min-height: 34px; position: relative;
+    color: #b4b1aa; font-size: .91rem; padding-inline: 12px 6px;
 }
-
-/* 移动端工具栏样式优化 */
-@media (max-width: 768px) {
-    .toolbar {
-        padding: 8px;
-        gap: 8px;
-        bottom: 15px;
-        right: 15px;
-    }
-    
-    .toolbar-btn {
-        padding: 6px;
-    }
-    
-    .toolbar-btn img {
-        width: 20px;
-        height: 20px;
-    }
-    
-    .toolbar-handle {
-        width: 15px;
-        height: 3px;
-        margin-right: 8px;
-    }
+.note-tabs button .translation { text-align: left; }
+.note-tabs button:is(:hover,[aria-pressed=true]) { color: var(--gold); }
+.note-tabs button[aria-pressed=true]::before {
+    content:''; position: absolute; width: 6px; height: 10px; left: 0;
+    background: var(--gold); clip-path: polygon(0 50%,100% 0,100% 21%,33% 50%,100% 79%,100% 100%);
 }
-
-/* 全屏样式 */
-.fullscreen {
-    margin: 0 !important;
-    height: 100vh !important;
-    border-radius: 0 !important;
+.note-content {
+    color: #e3e0d9; letter-spacing: .015em;
+    font-size: clamp(.94rem,1.12vw,1.03rem);
+    flex: 1; line-height: 1.9; margin: 2px 0 0; max-width: 50em;
+    max-height: 16em; overflow-y: auto; scrollbar-width: thin;
 }
-
-.fullscreen .long-image {
-    max-height: 100vh !important;
+/* Tall frames have room for a marginal note. The single-column version
+   never steals width from a phone-sized image. */
+.side-notes:not(:has(.fullscreen)) {
+    display: grid; grid-template-columns: var(--slide-width) minmax(0,1fr);
 }
-
-.fullscreen .multi-image-container {
-    height: 100vh !important;
+.side-notes .sheet-tools, .side-notes .toolbar { grid-column: 1/-1; }
+.side-notes:not(:has(.fullscreen)) .note-popup {
+    grid-area: 2/2; border: 0; flex-direction: column; align-self: center;
 }
-
-.fullscreen .image-wrapper {
-    height: 100vh !important;
+.side-notes .note-content { flex: auto; max-height: 44svh; }
+.side-notes .note-tabs, .work-surface:has(.fullscreen) .note-tabs { flex-direction: row; flex-wrap: wrap; }
+@media (max-width: 700px) {
+    .note-tabs { flex-direction: row; flex-wrap: wrap; }
+    .toolbar { padding: 4px; gap: 0; }
+    .note-tabs button { min-width: 39px; height: 39px; font-size: .86rem; }
+    .toolbar button { width: 42px; }
+    .toolbar form button { font-size: .75rem; width: 30px; }
+    .note-popup { flex-direction: column; gap: 8px; padding-block: 7px 20px; }
+    .note-content { flex: auto; max-height: none; }
 }
+html:has(.scroll-area .fullscreen) { overflow: hidden; }
+.scroll-page:has(.fullscreen) :is(.site-header, .sheet-tools, #languageToggle) { display: none; }
+.scroll-area:has(.fullscreen) {
+    position: fixed; z-index: 20; inset: 0;
+    height: calc(100dvh - 56px);
+}
+.work-surface:has(.fullscreen) .toolbar {
+    position: fixed; inset: auto 0 0; height: 56px; box-sizing: border-box;
+    background: #191918; z-index: 22;
+}
+.work-surface:has(.fullscreen) .note-popup {
+    position: fixed; z-index: 21; inset: auto 12px 66px auto;
+    margin: 0; max-width: min(480px, 100vw - 60px);
+    padding: 14px 18px; border: 1px solid #ffffff30; border-radius: 14px; gap: 12px;
+    flex-direction: column; background: #171716f5;
+}
+.work-surface:has(.fullscreen) .note-content { flex: auto; max-height: 23dvh; }
+.work-surface:has(.fullscreen) .note-popup:not(.active) { display: none; }

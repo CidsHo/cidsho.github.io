@@ -1,62 +1,52 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>虚拟公共空间用户陌生偶遇行为研究</title>
-    <!-- 引入 favicon -->
+    <title>ShadowRehearsal: Enhancing Traditional Art Design Workflows with XR Technology</title>
     <link rel="stylesheet" href="../../../../styles/components.css">
-    <link rel="stylesheet" href="../../../../styles/blog.css">
+    <link rel="stylesheet" data-page-style href="../../../../styles/blog.css">
+
     <link rel="icon" type="image/png" href="../../../../assets/favicon.png">
     <link rel="apple-touch-icon" href="../../../../assets/favicon.png">
     <link rel="manifest" href="../../../../assets/site.webmanifest">
 </head>
 <body class="blog-page">
-    <div class="blog-container">
-        <button class="back-button">
-            <img src="../../../assets/back-icon.png" alt="返回" class="back-icon">
-            返回
-        </button>
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="blog" data-en="ShadowRehearsal: Enhancing Traditional Art Design Workflows with XR Technology">
 
-        <!-- 右上角导航栏 -->
-        <header>
-            <nav id="navbar" class="top-navbar">
-                <div class="nav-links">
-                    <a href="../../../../index.html" class="nav-item">Prologue</a>
-                    <a href="../../../../portfolio.html" class="nav-item active">Mass. Whims</a>
-                    <a href="../../../../about.html" class="nav-item">About</a>
-                    <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-                </div>
-            </nav>
-        </header>
-        <!-- Banner 区 -->
-        <div class="blog-banner">
-            <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
-            <div class="banner-caption">
+<div class="blog-container">
+    <button id="back-button" class="back-button">
+    <img src="../../../../assets/back-icon.png" alt="返回" class="back-icon"> 返回
+</button>
+    <div class="blog-banner">
+        <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
+        <div class="banner-caption"></div>
+    </div>
+    <div class="blog-content-wrapper">
+        <div class="blog-header">
+            <h1 class="blog-title" data-en="ShadowRehearsal: Enhancing Traditional Art Design Workflows with XR Technology">ShadowRehearsal: Enhancing Traditional Art Design Workflows with XR Technology <br> ShadowRehearsal：利用XR技术增强传统艺术设计工作流</h1>
+            <h4 class="blog-subtitle">First release at <a href="https://doi.org/10.1109/ismar-adjunct64951.2024.00072">ISMAR 2024</a></h4>
+        </div>
+        <div class="blog-author">
+            <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
+            <div class="author-info">
+                <p class="author-name">Cids Ho</p>
+                <p class="author-bio">一个虚拟现实系统应用于传统设计创作工作流的实验</p>
             </div>
         </div>
-
-        <!-- 博客内容容器 -->
-        <div class="blog-content-wrapper">
-            <div class="blog-header">
-                <h1 class="blog-title">ShadowRehearsal: Enhancing Traditional Art Design Workflows with XR Technology <br> ShadowRehearsal：利用XR技术增强传统艺术设计工作流</h1>
-                <h4 class="blog-subtitle">First release at <a href="https://doi.org/10.1109/ismar-adjunct64951.2024.00072">ISMAR 2024</a></h4>
-            </div>
-
-            <!-- 作者信息 -->
-            <div class="blog-author">
-                <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
-                <div class="author-info">
-                    <p class="author-name">Cids Ho</p>
-                    <p class="author-bio">一个虚拟现实系统应用于传统设计创作工作流的实验</p>
-                </div>
-            </div>
-
-            <div class="blog-content">
-                <div class="blog-text">
-
-                    <div class="blog-image">
-                        <img src="Front 1.png" alt="blog-image" class="lazy-load">
+        <div class="blog-content">
+            <div class="blog-text">
+<div class="blog-image">
+                        <img srcset="../../../../assets/responsive/8bcd4cb2e1e221ff7e1a-480.webp 480w, ../../../../assets/responsive/8bcd4cb2e1e221ff7e1a-960.webp 960w, Front%201.png 1828w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" src="Front%201.png" alt="blog-image" class="lazy-load">
                     </div>
 
                     <p style="text-align: center;">Figure 1:	ShadowRehearsal workflow demonstration</p>
@@ -70,8 +60,8 @@
                     <p>沉浸式系统在增强创意设计过程中展现出显著潜力。虽然这些技术已广泛应用于各个领域，但它们在传统艺术设计工作流程中的整合仍然未被充分探索。本研究试图通过研究XR技术如何融入皮影戏这一中国传统艺术形式来弥补这一差距。我们开发并在从业者中测试了一个名为"ShadowRehearsal"的系统，证明XR技术可以通过显著增强设计概念的快速原型设计和测试，从而彻底改变传统艺术工作流程。我们的研究结果表明，这种整合促进了传统艺术实践中更大的创新和效率，为XR技术在保存和创新传统艺术方面的更广泛应用提供了框架。</p>
 
                     <li><strong>Keywords:</strong>Creativity support virtual reality; Design workflow.</li>
-                    <li><strong>关键词:</strong>创造力支持虚拟现实; 设计工作流。</li>
-                  
+                    <li><strong>关键词：</strong>创造力支持虚拟现实；设计工作流。</li>
+
                     <p><strong>Introduction</strong></p>
                     <p><strong>引言</strong></p>
 
@@ -105,9 +95,9 @@
                     <li><strong>皮影戏设计工作流程中的痛点</strong></li>
 
                     <p>We chose shadow puppetry to explore how XR can assist traditional art workflows. We observed the design workflow of this cultural theme and conducted interviews with designers.</p>
-                    
+
                     <p>我们选择皮影戏来探索XR如何协助传统艺术工作流程。我们观察了这一文化主题的设计工作流程，并对设计师进行了访谈。</p>
-                    
+
                     <p>Shadow puppetry (Pi Ying) is a traditional Chinese art form where artists create and manipulate intricate, delicate leather puppets to perform narratives based on complex choreography. During the creation process, artists often need to produce multiple puppets based on the same artistic design for stage effect testing and action choreography. The complexity of the production process and the fragility of the puppets significantly increase creative costs, reducing the artists' inclination to explore new stage effects and narratives.</p>
 
                     <p>皮影戏是一种传统的中国艺术形式，艺术家创造并操纵复杂、精致的皮革木偶，根据复杂的编排表演叙事。在创作过程中，艺术家通常需要根据相同的艺术设计制作多个木偶，用于舞台效果测试和动作编排。制作过程的复杂性和木偶的脆弱性显著增加了创作成本，降低了艺术家探索新舞台效果和叙事的倾向。</p>
@@ -124,7 +114,7 @@
                     <p>在纸上完成木偶人物设计后，设计师使用HMD的摄像头在增强现实环境中捕捉用户视野内的草图。然后，图像被发送到图像处理器，该处理器使用OpenCV进行基本的锐化和抠图，随后进行动画绑定和控制映射。处理后的图像应用于具有受He启发的木偶控制模拟系统的交互式虚拟舞台，允许设计师编排皮影木偶的动作并预览舞台效果。整体工作流程如图1所示。</p>
 
                     <div class="blog-image">
-                        <img src="2.png" alt="blog-image" class="lazy-load">
+                        <img srcset="../../../../assets/responsive/a72ca0973e1aa5218418-480.webp 480w, ../../../../assets/responsive/a72ca0973e1aa5218418-960.webp 960w, ../../../../assets/responsive/a72ca0973e1aa5218418-1491.webp 1491w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" src="2.png" alt="blog-image" class="lazy-load">
                     </div>
 
                     <p style="text-align: center;">Figure 2:	(a) Image capture: user aims the headset at the sketch, and a preview image is displayed after recording; (b) Image processing: joints are bound and marked with green dots; (c) Manipulation simulation demonstration from the user's perspective.</p>
@@ -144,7 +134,7 @@
 
                     <p><strong>Preliminary Result and Conclusion</strong></p>
                     <p><strong>初步结果和结论</strong></p>
-                    
+
                     <p>The workflow comparison and interview results from the preliminary user experience practice revealed several key findings:</p>
                     <p>初步用户体验实践的工作流程比较和访谈结果揭示了几个关键发现：</p>
 
@@ -158,21 +148,19 @@
                     <p>未来的工作将增强图像捕获以保留更多细节，实现灵活的关节检测方法，提高处理速度并为设计师提供更多自由度，提供便捷的设计迭代方法以进行实时调整。</p>
 
                     <div class="blog-image">
-                        <img src="Front 2.png" alt="blog-image" class="lazy-load">
+                        <img srcset="../../../../assets/responsive/8eabec5428f30c8cd123-480.webp 480w, ../../../../assets/responsive/8eabec5428f30c8cd123-960.webp 960w, ../../../../assets/responsive/8eabec5428f30c8cd123-1600.webp 1600w, ../../../../assets/responsive/8eabec5428f30c8cd123-2400.webp 2400w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" src="Front%202.png" alt="blog-image" class="lazy-load">
                     </div>
 
                     <p style="text-align: center;">Poster</p>
 
-                </div>
-
-                <section class="blog-references">
+<section class="blog-references">
                     <h3 class="references-title">Ref.</h3>
                     <ol class="reference-list">
                         <li class="reference-item">
                             P. Alahuhta, E. Nordb, A. Sivunen, and T. Surakka. Fostering team creativity in virtual worlds. Journal For Virtual Worlds Research, 7(3), 2014.
                         </li>
                         <li class="reference-item">A. Berni and Y. Borgianni. Applications of Virtual Reality in Engineering and Product Design: Why, What, How, When and Where. Electronics, 9(7):1064, 2020. doi: 10.3390/electronics9071064.</li>
-                        <li class="reference-item">C. Davies. Osmose & Ephemere. 1995. [Online]. Available: https://www.immersence.com/osmose/index.php.</li>
+                        <li class="reference-item">C. Davies. Osmose &amp; Ephemere. 1995. [Online]. Available: https://www.immersence.com/osmose/index.php.</li>
                         <li class="reference-item">O. Eliasson. Your View Matter. 2021. [Online]. Available: https://www.yourviewmatter.art/.</li>
                         <li class="reference-item">I. Graessler and P. Taplick, “Supporting Creativity with Virtual Reality Technology,” Proceedings of the Design Society: International Conference on Engineering Design, vol. 1, no. 1, pp. 2011–2020, 2019. doi:10.1017/dsi.2019.207</li>
                         <li class="reference-item">Y. He. ShadowPlayVR: Understanding Traditional Shadow Puppetry Performance Techniques Through Non-Intuitive Embodied Interactions. Proc. VRST, 2023. Association for Computing Machinery, New York, NY, USA, 2023. doi: 10.1145/3611659.3617226.</li>
@@ -182,22 +170,19 @@
                         <li class="reference-item">[10]	R. Zaker and E. Coloma. Virtual reality-integrated workflow in BIM-enabled projects collaboration and design review: a case study. Visual, 6(4), 2018. doi: 10.1186/s40327-018-0065-6.</li>
                     </ol>
                 </section>
-
-                <!-- 日期和标签区 -->
-                <div class="blog-footer">
-                    <p class="blog-date">2024年10月21日</p>
-                    <div class="blog-tags">
-                        <span class="tag">虚拟现实产业应用</span>
-                        <span class="tag">用户体验研究</span>
-                        <span class="tag">创意支持</span>
-                    </div>
-                </div>
+            </div>
+            <div class="blog-footer">
+                <div class="blog-date work-meta"><time datetime="2024-10-21">2024.10.21</time></div>
+                <div class="blog-tags"><span class="tag">虚拟现实产业应用</span>
+<span class="tag" data-en="UX Research">用户体验研究</span>
+<span class="tag">创意支持</span>
+<span class="tag" data-en="Design">设计</span>
+<span class="tag" data-en="VR System Design">虚拟现实系统设计</span></div>
             </div>
         </div>
-    </div>  
-    
-    <!-- 脚本 -->
-    <script type="module" src="../../../../scripts/script.js"></script>
-    <script type="module" src="../../../../scripts/blog.js"></script>
+    </div>
+</div>
+</div>
+<script type="module" src="../../../../scripts/script.js"></script>
 </body>
 </html>

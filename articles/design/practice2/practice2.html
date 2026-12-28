@@ -1,61 +1,47 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>照片展示 - Cids' Personal Website</title>
+    <title>练习 - 结晶</title>
     <link rel="stylesheet" href="../../../styles/components.css">
-    <link rel="stylesheet" href="../../../styles/photo.css"> <!-- 照片展示页特有样式 -->
-    <!-- Favicon 配置 -->
+    <link rel="stylesheet" data-page-style href="../../../styles/photo.css">
+
     <link rel="icon" type="image/png" href="../../../assets/favicon.png">
     <link rel="apple-touch-icon" href="../../../assets/favicon.png">
     <link rel="manifest" href="../../../assets/site.webmanifest">
-    <meta name="msapplication-TileImage" content="assets/favicon.png">
-    <meta name="msapplication-TileColor" content="#ffffff">
 </head>
 <body class="photo-page">
-    <header>
-        <nav id="navbar" class="top-navbar">
-            <div class="nav-links">
-                <a href="../../../index.html" class="nav-item">Prologue</a>
-                <a href="../../../portfolio.html" class="nav-item active">Mass. Whims</a>
-                <a href="../../../about.html" class="nav-item">About</a>
-                <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-            </div>
-        </nav>
-    </header>
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="photo" data-en="Practice">
 
-    <!-- 照片展示部分 -->
-    <section class="photo-container">
-        <div class="photo-wrapper">
+<section class="photo-container">
 
-            <img src="Practice.png" alt="照片标题" class="photo-image">
-            <div class="photo-info">
-                <h1 class="photo-title">练习 - 结晶 Practice</h1>
-                <div class="photo-tags">
-                    <span class="tag">2023-09-07</span>
-                </div>
-                <p class="photo-description">练习 - 结晶</p>
-                <p class="photo-description"></p>
-                <div class="photo-tags">
-                    <span class="tag">数字绘画</span>
-                </div>
-            </div>
-            <br>
+    <div class="photo-wrapper">
+        <img srcset="../../../assets/responsive/cfb35c025176b59bfe2b-480.webp 480w, ../../../assets/responsive/cfb35c025176b59bfe2b-960.webp 960w, ../../../assets/responsive/cfb35c025176b59bfe2b-1600.webp 1600w, ../../../assets/responsive/cfb35c025176b59bfe2b-1703.webp 1703w" sizes="(min-width: 880px) 800px, calc(100vw - 80px)" width="1703" height="1887" src="Practice.png" alt="练习 - 结晶 Practice" class="photo-image">
+        <div class="photo-info">
+            <h1 class="photo-title" data-en="Practice">练习 - 结晶 Practice</h1>
+            <div class="work-meta"><time datetime="2023-09-07">2023.09.07</time></div>
+            <p class="photo-description" data-en="Practice">练习 - 结晶</p>
+            <div class="photo-tags"><span class="tag" data-en="Digital Painting">数字绘画</span>
+<span class="tag" data-en="Design">设计</span></div>
         </div>
-        <!-- 返回按钮 -->
-        <button id="back-button" class="back-button">
-            <img src="../../../assets/back-icon.png" alt="返回" class="back-icon">
-            返回
-        </button>
-    </section>
 
-    <!-- 脚本 -->
-    <script type="module" src="../../../scripts/script.js"></script>
-    <script>
-        // 禁用右键菜单和复制功能
-        document.addEventListener('contextmenu', (e) => e.preventDefault());
-        document.addEventListener('copy', (e) => e.preventDefault());
-    </script>
+        <br>
+    </div>
+    <button id="back-button" class="back-button">
+    <img src="../../../assets/back-icon.png" alt="返回" class="back-icon"> 返回
+</button>
+</section>
+</div>
+<script type="module" src="../../../scripts/script.js"></script>
 </body>
 </html>

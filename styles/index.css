@@ -3,13 +3,22 @@
 /* 首页背景 */
 .home-page {
     background-color: #000000ee; /* 黑色背景 */
-    overflow: hidden; /* 隐藏溢出内容 */
-    font-family: 'Anek Latin', 'Microsoft YaHei', sans-serif; /* 默认字体 */
-    position: relative; /* 确保伪元素相对于此容器定位 */
-    min-height: 100vh; /* 确保至少占满整个视口高度 */
-    display: flex; /* 使用flex布局 */
-    flex-direction: column; /* 垂直方向排列 */
-    justify-content: center; /* 垂直居中 */
+    font-family: 'Anek Latin', 'Microsoft YaHei', sans-serif;
+    position: relative;
+    color: #fff;
+    --home-size: clamp(1rem, .75rem + 1.05vw, 1.5rem);
+    --space: clamp(14px, 2.45svh, 42px);
+}
+
+/* Header, image, text and contacts share the available height in normal flow. */
+#content {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--nav-space) + var(--space)) 0 var(--space);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
 }
 
 .home-page::before {
@@ -19,7 +28,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('../assets/texture.png'); /* 纹理图片 */
+    background-image: url('../assets/responsive/eb7bf84b7e775a2dfa4a-1000.webp'); /* 纹理图片 */
     background-repeat: repeat;
     background-size: 500px 500px;
     opacity: 0.5; /* 调整纹理透明度 */
@@ -28,116 +37,22 @@
     pointer-events: none;
 }
 
-/* 首页文字按钮 */
-.home-buttons {
-    position: fixed;
-    top: 40px; /* 调整顶部位置，与银幕保持距离 */
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    z-index: 1000;
-    align-items: center; /* 按钮内容居中 */
-}
-
-.home-button {
-    color: #fff;
-    text-decoration: none;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    transition: color 0.3s ease;
-}
-
-.home-button:hover {
-    color: #ffcc00;
-}
-
-/* 加载页面样式 */
-#loading-screen {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8); /* 背景颜色 */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999; /* 确保加载页面在最上层 */
-}
-
-.loading-spinner {
-    border: 4px solid rgba(255, 255, 255, 0.3); /* 加载动画边框 */
-    border-top: 4px solid #ffcc00; /* 加载动画颜色 */
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite; /* 旋转动画 */
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-#loading-screen p {
-    color: #fff;
-    margin-top: 10px;
-    font-family: 'Anek Latin', sans-serif;
-    font-size: 16px;
-}
-
 /* 欢迎部分 */
 .welcome-section {
-    width: 100%; /* 占满整个页面宽度 */
-    min-height: 100vh; /* 至少占满整个页面高度 */
     display: flex;
     flex-direction: column;
-    justify-content: center; /* 垂直居中 */
-    align-items: center; /* 水平居中 */
-    color: #fff;
+    align-items: center;
+    justify-content: space-evenly;
+    flex: 1;
+    gap: var(--space);
     text-align: center;
-    margin: 0;
-    padding: 0;
-    overflow: hidden; /* 隐藏溢出内容 */
-    position: relative; /* 添加相对定位 */
-    padding-top: 60px; /* 为顶部按钮留出空间 */
-    padding-bottom: 0; /* 移除底部内边距 */
 }
 
-/*文字动画*/
 .line-1 {
     display: flex;
     justify-content: center;
     gap: 2px; /* 字符间距 */
 }
-
-.char {
-    display: inline-block;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.line-1:hover .char {
-    transform: translateY(-5px) rotate(5deg); /* 散开效果 */
-    opacity: 1;
-}
-
-/* 为每个字符设置不同的偏移量 */
-.line-1:hover .char:nth-child(1) { transform: translateY(-5px) rotate(-5deg); }
-.line-1:hover .char:nth-child(2) { transform: translateY(-3px) rotate(3deg); }
-.line-1:hover .char:nth-child(3) { transform: translateY(-4px) rotate(-2deg); }
-.line-1:hover .char:nth-child(4) { transform: translateY(-6px) rotate(4deg); }
-.line-1:hover .char:nth-child(5) { transform: translateY(-2px) rotate(-3deg); }
-.line-1:hover .char:nth-child(6) { transform: translateY(-5px) rotate(2deg); }
-.line-1:hover .char:nth-child(7) { transform: translateY(-3px) rotate(-4deg); }
-.line-1:hover .char:nth-child(8) { transform: translateY(-4px) rotate(3deg); }
-.line-1:hover .char:nth-child(9) { transform: translateY(-6px) rotate(-2deg); }
-.line-1:hover .char:nth-child(10) { transform: translateY(-2px) rotate(4deg); }
-.line-1:hover .char:nth-child(11) { transform: translateY(-5px) rotate(-3deg); }
-.line-1:hover .char:nth-child(12) { transform: translateY(-3px) rotate(2deg); }
-.line-1:hover .char:nth-child(13) { transform: translateY(-4px) rotate(-4deg); }
 
 @keyframes shake {
     0% { transform: translateX(0); }
@@ -158,95 +73,137 @@
     animation: shake 0.3s ease; /* 点击时晃动 */
 }
 
-/* 21:9 银幕容器 */
+/* Fix the screening height. Only the preview of a panorama is cropped. */
 .screen-container {
-    width: 80%; /* 减小宽度，为顶部和底部按钮留出空间 */
-    aspect-ratio: 21 / 9; /* 21:9 比例 */
-    max-width: 1200px; /* 最大宽度 */
-    background-color: rgba(24, 29, 37, 0.5); /* 半透明背景 */
-    margin-bottom: 40px; /* 与文字的间距 */
-    margin-top: 60px; /* 与顶部按钮的间距 */
-    overflow: hidden;
-    cursor: pointer; /* 鼠标悬停时显示手型 */
-    position: relative; /* 为文字区定位做准备 */
+    --gap: clamp(7px, .82vw, 13px);
+    --film: min(76vw, 1000px, max(55vw, 105svh));
+    --height: calc(var(--film) * 9 / 21);
+    --ratio: 2.3333;
+    --frame: var(--height);
+    --wide: min(var(--film), var(--frame) * var(--ratio));
+    --slice: max(44px, var(--height) * .207);
+    --fold: min(4.3vw, calc(var(--height) * .155));
+    --side: var(--fold);
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: var(--height);
+    place-items: center;
+    width: 100%;
+    color: white;
+    --gold: #ffcf36;
 }
-
-/* 银幕图片 */
-.screen-media {
+@media (min-width:1921px) {
+    .screen-container { --film: min(76vw, 1200px); }
+}
+@media (max-height:740px) {
+    .screen-container { --film: min(76vw, max(25rem, 112svh - 100px)); }
+}
+.field-strip {
+    display: flex;
+    position: relative;
+    gap: var(--gap);
+    height: var(--height);
+    user-select: none;
+    touch-action: pan-y pinch-zoom;
+}
+.field-strip.open { height: var(--frame); }
+@media (min-width: 701px) {
+    .screen-container { container-type: inline-size; }
+    .field-strip { left: 0; top: 0; }
+    .field-strip.open.anchored {
+        /* Offsets use the final image size and the same timing as its edges.
+           Re-measuring a growing panel on every mousemove makes it oscillate. */
+        /* Reveal more of the other covers before moving the whole strip.
+           Keep each narrower than the active work, even for portraits. */
+        --space-per-cover: calc((100cqw - var(--wide) - 10px) / max(1, var(--count) - 1) - var(--gap));
+        --spread: calc((var(--outside) - .4*var(--wide)) / max(1, var(--column), -1*var(--column)) - var(--gap));
+        --side-limit: min(var(--space-per-cover), var(--edge-step) - var(--gap), .64*var(--wide), .44*var(--frame));
+        --side: clamp(var(--fold), var(--spread), var(--side-limit));
+        --step: calc(var(--side) + var(--gap));
+        --room: max(0px, (100% - var(--wide) - (var(--count) - 1)*var(--step))/2 - 4px);
+        --dx: calc(var(--cursor-x) - var(--column)*var(--step));
+        left: clamp(-1*var(--room), var(--dx) - clamp(-.4*var(--wide), var(--dx), .4*var(--wide)), var(--room));
+    }
+}
+.field {
+    display: block;
+    width: var(--slice);
+    flex: none;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: clamp(9px, 1vw, 17px);
+    -webkit-tap-highlight-color: transparent;
+}
+.open .field { width: var(--side); }
+.open .field.expanded { width: var(--wide); }
+.field:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.field img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* 保持比例并覆盖整个容器 */
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
 }
-
-/* 图片介绍文字区 */
-.image-caption {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    color: #fff;
-    text-align: left;
-    font-family: 'Anek Latin', sans-serif;
-    border-radius: 1px;
-    font-size: medium;
+.field.expanded .feature-image { object-position: var(--open-focus, 50% 50%); }
+.film-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; }
+@media (max-width:700px) {
+    .screen-container {
+        --gap: clamp(6px, 2vw, 10px);
+        --film: min(90vw, max(270px, 62svh));
+        --height: calc(var(--film) * 9 / 16);
+        --slice: calc((var(--film) - (var(--count) - 1) * var(--gap)) / var(--count));
+        --thumb: calc((var(--film) - (var(--count) - 2) * var(--gap)) / max(1, var(--count) - 1));
+        --row: max(46px, var(--height) * .42);
+        grid-template-rows: calc(var(--height) + var(--gap) + var(--row));
+    }
+    .field-strip { width: var(--film); height: calc(var(--height) + var(--gap) + var(--row)); }
+    .field-strip.open { height: 100%; }
+    .field {
+        position: absolute;
+        left: calc(var(--i) * (var(--slice) + var(--gap)));
+        top: 0;
+        height: 100%;
+    }
+    .open .field {
+        left: calc(var(--rank) * (var(--thumb) + var(--gap)));
+        width: var(--thumb);
+        top: calc(100% - var(--row));
+        height: var(--row);
+    }
+    .open .field.expanded {
+        left: calc((var(--film) - var(--wide)) / 2);
+        top: 0;
+        height: var(--frame);
+        z-index: 1;
+    }
 }
-
-.caption-line-1 {
-    margin: 0;
-    color: #fff; /* 第一行白色 */
-    line-height: 1.5; /* 缩小行距 */
-}
-
-.caption-line-2 {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.8); /* 第二行稍浅 */
-    line-height: 2; /* 缩小行距 */
-}
-
-.caption-line-3 {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.6); /* 第三行更浅 */
-}
-
-/* 图片淡入淡出动画 */
-.screen-media {
-    opacity: 1;
-    transition: opacity 1s ease;
-}
-
-.screen-media.fade-out {
-    opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+    .field-strip, .field {
+        transition-property: width, height, left, top;
+        transition-duration: .54s;
+        transition-timing-function: cubic-bezier(.22,.8,.22,1);
+    }
+    .feature-image { transition: object-position .54s cubic-bezier(.22,.8,.22,1); }
 }
 
 /* 银幕下方文字 */
 .screen-text {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
+    font: 400 var(--home-size)/1.25 'Playfair Display', serif;
     text-transform: uppercase;
-    text-align: center;
-    color: #fff; /* 改为白色 */
-    margin-top: 20px; /* 增加与银幕的间距 */
-    margin-bottom: 80px; /* 恢复与底部联系方式的间距 */
-    position: relative; /* 添加相对定位 */
-    z-index: 5; /* 确保文字在适当的层级 */
+    width: 94%;
+    display: grid;
+    gap: clamp(5px, 1svh, 16px);
+    text-wrap: balance;
 }
+.screen-text p { margin: 0; }
+.screen-text .line-2 { font-size: 1.333em; }
+.screen-text .line-3 { overflow-wrap: anywhere; }
 
-.screen-text .line-1 {
-    font-size: 1.5rem;
-    margin-bottom: 5px; /* 恢复原始行间距 */
-    line-height: 0.6; /* 恢复原始行高 */
-}
-
-.screen-text .line-2 {
-    font-size: 2rem;
-    margin-bottom: 5px; /* 恢复原始行间距 */
-    line-height: 0.4; /* 恢复原始行高 */
-}
-
-.screen-text .line-3 {
-    font-size: 1.5rem;
-}
-
-/* Cids Ho 链接样式 */
 .cids-ho-link {
     color: inherit; /* 继承父元素颜色 */
     text-decoration: none; /* 去掉下划线 */
@@ -270,22 +227,10 @@
 
 /*联系方式*/
 .contact-section {
-    position: fixed;
-    bottom: 100px; /* 恢复原始位置 */
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%); /* 恢复水平居中 */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    width: 90%;
-    max-width: 300px;
-    z-index: 10; /* 提高z-index确保联系方式在最上层 */
-    background-color: transparent; /* 保持背景透明 */
+    width: min(90%, 300px);
+    margin-bottom: clamp(0px, 2svh, 60px);
 }
 
-/* 联系方式内容 */
 .contact-content {
     display: flex; /* 始终显示 */
     flex-direction: column;
@@ -319,10 +264,11 @@
 .contact-info {
     color: #fff;
     font-family: 'Anek Latin', sans-serif;
-    font-size: 14px; /* 恢复原来的字体大小 */
+    font-size: var(--small-size); /* 恢复原来的字体大小 */
     text-align: center;
     cursor: pointer;
     background-color: rgba(0, 0, 0, 0.1); /* 添加半透明背景 */
+    box-sizing: border-box;
     padding: 10px;
     border-radius: 5px;
     width: 100%; /* 确保宽度一致 */
@@ -348,7 +294,7 @@
     padding: 0px 20px; /* 内边距 */
     border-radius: 5px; /* 圆角 */
     font-family: 'Anek Latin', sans-serif;
-    font-size: 14px; /* 字体大小 */
+    font-size: var(--small-size); /* 字体大小 */
     opacity: 0; /* 初始隐藏 */
     transition: opacity 0.3s ease; /* 淡入淡出效果 */
     pointer-events: none; /* 防止干扰点击 */
@@ -362,164 +308,15 @@
 
 /* 重写响应式设计部分 */
 /* 针对1080p分辨率的特定调整 */
-@media (min-width: 1080px) and (max-width: 1920px) {
-    .screen-container {
-        width: 75%; /* 减小宽度，保持比例的同时减小整体大小 */
-        max-width: 1000px; /* 限制最大宽度 */
-        margin-top: 50px; /* 与顶部按钮的间距 */
-    }
-    
-    .home-buttons {
-        top: 30px; /* 调整顶部按钮位置，与银幕保持距离 */
-    }
-    
-    .contact-section {
-        bottom: 80px; /* 调整底部位置 */
-    }
-    
-    .screen-text {
-        margin-top: 15px; /* 调整文字与银幕的间距 */
-        margin-bottom: 80px; /* 与底部联系方式的间距 */
-    }
-    
-    .welcome-section {
-        padding-top: 0; /* 移除顶部内边距 */
-        padding-bottom: 0; /* 移除底部内边距 */
-    }
+@media (max-height: 740px) {
+    .home-page { --space: 11px; }
+    .contact-section, .icon-buttons { margin-bottom: 0; }
+    .contact-content { gap: 4px; }
 }
-
-/* 平板设备 */
-@media (max-width: 1079px) {
-    .screen-container {
-        width: 85%;
-        margin-top: 40px; /* 与顶部按钮的间距 */
-    }
-    
-    .home-buttons {
-        top: 20px;
-    }
-    
-    .contact-section {
-        bottom: 60px;
-    }
-    
-    .screen-text .line-1 {
-        font-size: 1.3rem; /* 适当缩小字号 */
-    }
-    
-    .screen-text .line-2 {
-        font-size: 1.8rem; /* 适当缩小字号 */
-    }
-    
-    .screen-text .line-3 {
-        font-size: 1.3rem; /* 适当缩小字号 */
-    }
-}
-
-/* 手机设备 */
 @media (max-width: 767px) {
-    .screen-container {
-        width: 90%;
-        margin-top: 30px; /* 与顶部按钮的间距 */
-    }
-    
-    .home-buttons {
-        top: 15px;
-    }
-    
-    .contact-section {
-        bottom: 50px;
-    }
-    
-    .screen-text .line-1 {
-        font-size: 1.2rem; /* 在移动端缩小字号 */
-        line-height: 0.8; /* 调整行高 */
-    }
-    
-    .screen-text .line-2 {
-        font-size: 1.6rem; /* 在移动端缩小字号 */
-        line-height: 0.6; /* 调整行高 */
-    }
-    
-    .screen-text .line-3 {
-        font-size: 1.2rem; /* 在移动端缩小字号 */
-    }
-    
-    .home-button {
-        font-size: 1.2rem; /* 缩小按钮字号 */
-    }
-    
-    .contact-info {
-        font-size: 12px; /* 缩小联系方式字号 */
-    }
-    
-    .icon-buttons .icon {
-        width: 20px; /* 缩小图标 */
-        height: 20px;
-    }
+    .icon-buttons .icon { width: 20px; height: 20px; }
 }
 
-/* 小型手机设备 */
-@media (max-width: 480px) {
-    .screen-container {
-        aspect-ratio: 16 / 9; /* 在小屏幕上调整为 16:9 */
-        margin-top: 25px; /* 与顶部按钮的间距 */
-    }
-    
-    .home-buttons {
-        top: 10px;
-        gap: 10px; /* 减小按钮间距 */
-    }
-    
-    .contact-section {
-        bottom: 40px;
-    }
-    
-    .screen-text .line-1 {
-        font-size: 1rem; /* 在小型移动端进一步缩小字号 */
-    }
-    
-    .screen-text .line-2 {
-        font-size: 1.4rem; /* 在小型移动端进一步缩小字号 */
-    }
-    
-    .screen-text .line-3 {
-        font-size: 1rem; /* 在小型移动端进一步缩小字号 */
-    }
-    
-    .home-button {
-        font-size: 1.1rem; /* 进一步缩小按钮字号 */
-    }
-    
-    .contact-info {
-        font-size: 11px; /* 进一步缩小联系方式字号 */
-    }
-}
-
-/* 极小屏幕设备 */
-@media (max-width: 360px) {
-    .screen-text .line-1 {
-        font-size: 0.9rem; /* 在极小屏幕上进一步缩小字号 */
-    }
-    
-    .screen-text .line-2 {
-        font-size: 1.2rem; /* 在极小屏幕上进一步缩小字号 */
-    }
-    
-    .screen-text .line-3 {
-        font-size: 0.9rem; /* 在极小屏幕上进一步缩小字号 */
-    }
-    
-    .home-button {
-        font-size: 1rem; /* 在极小屏幕上进一步缩小按钮字号 */
-    }
-    
-    .contact-info {
-        font-size: 10px; /* 在极小屏幕上进一步缩小联系方式字号 */
-    }
-}
-
-/* 为移动设备添加点击效果 */
 @media (hover: none) and (pointer: coarse) {
     .home-button:active,
     .contact-info p:active {

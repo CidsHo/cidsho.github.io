@@ -1,0 +1,42 @@
+/* The standalone hiring portfolios keep their own page navigation. */
+html[lang=zh-CN] span[lang=en], html[lang=en] span[lang=zh] { display: none; }
+#edition-nav { display: flex; gap: 36px; font: 1.08rem var(--display); }
+.edition .portfolio-banner { align-items: end; gap: 24px; margin-block: 16px; }
+.edition .portfolio-banner h1 { padding-top: 12px; font-size: clamp(2rem, 4vw, 4rem); }
+.edition h1 span[lang] { color: var(--ink); letter-spacing: .02em; }
+.edition .portfolio-banner p { color: var(--gold); letter-spacing: .12em; }
+.edition .uniform-grid { --columns: 2; gap: 48px 28px; }
+.edition .image-container { aspect-ratio: 2 / 1; }
+.credit { display: flex; align-items: center; gap: 14px; margin: 16px 0 8px; color: var(--quiet); font-size: .94rem; }
+.credit b { color: var(--gold); font-weight: 500; }
+.credit time { margin-left: auto; }
+.edition h2 { font-weight: 500; font-size: clamp(1.23rem, 2vw, 1.65rem); }
+.edition p { color: #bbb; }
+.edition .photo-container { max-width: min(800px, 100% - 40px); margin: 36px auto; }
+.edition .photo-container.expanded { max-width: min(1920px, 100% - 80px); }
+.brief { margin-bottom: 28px; }
+.project-sheet img { display: block; width: 100%; height: auto; }
+.next { display: block; margin-top: 36px; font-size: 1.2rem; text-align: right; }
+@media (max-width: 800px) {
+    .edition .masthead { grid-template-columns: auto 1fr auto; }
+    #edition-nav { justify-content: center; gap: 14px; font-size: .92rem; }
+    .edition .portfolio-banner { align-items: start; flex-direction: column; margin-top: 8px; }
+    .edition .photo-container { max-width: 100%; }
+    .brief, .next { margin-inline: var(--gutter); }
+}
+@media (max-width: 680px) {
+    .edition .uniform-grid { --columns: 1; gap: 32px; }
+    .edition .folio-foot { font-size: .9rem; flex-wrap: wrap; }
+}
+@media (max-width: 410px) {
+    #edition-nav a:first-child { display: none; }
+}
+#projects .work-link > :not(.image-container) { margin-inline: 16px; }
+#projects .work-link > p { margin-block: 6px 16px; }
+
+.edition .reader-zoom {
+    position: fixed; right: 20px; top: 96px;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    background: #191918ed; border: 1px solid #fff3; border-radius: 50%; color: var(--ink);
+}
+.edition .reader-zoom:is(:hover,[aria-pressed=true]) { color: var(--gold); }

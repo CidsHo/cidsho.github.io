@@ -1,61 +1,51 @@
 <!DOCTYPE html>
+<!-- Generated from _content by npm run build -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cursor用Figma MCP直出设计图</title>
-    <!-- 引入 favicon -->
     <link rel="stylesheet" href="../../../../styles/components.css">
-    <link rel="stylesheet" href="../../../../styles/blog.css">
+    <link rel="stylesheet" data-page-style href="../../../../styles/blog.css">
+
     <link rel="icon" type="image/png" href="../../../../assets/favicon.png">
     <link rel="apple-touch-icon" href="../../../../assets/favicon.png">
     <link rel="manifest" href="../../../../assets/site.webmanifest">
 </head>
 <body class="blog-page">
-    <div class="blog-container">
-        <button class="back-button">
-            <img src="../../../assets/back-icon.png" alt="返回" class="back-icon">
-            返回
-        </button>
+<header class="site-header">
+    <nav id="navbar" class="nav-links home-buttons" aria-label="主导航">
+        <a class="nav-item home-button" data-tab="home" href="../../../../index.html">Prologue</a>
+        <a class="nav-item home-button" data-tab="portfolio" href="../../../../portfolio.html" aria-current="page">Mass. Works</a>
+        <a class="nav-item home-button" data-tab="about" href="../../../../about.html">About Me</a>
+    </nav>
+    <a class="contact-trigger" href="mailto:hocids@tongji.edu.cn" aria-label="Contact"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
+</header>
+<div id="page" data-page="blog" data-en="Using Figma MCP in Cursor to Generate Design Images">
 
-        <!-- 右上角导航栏 -->
-        <header>
-            <nav id="navbar" class="top-navbar">
-                <div class="nav-links">
-                    <a href="../../../../index.html" class="nav-item">Prologue</a>
-                    <a href="../../../../portfolio.html" class="nav-item active">Mass. Whims</a>
-                    <a href="../../../../about.html" class="nav-item">About</a>
-                    <a href="mailto:hocids@tongji.edu.cn" class="nav-item">Contact</a>
-                </div>
-            </nav>
-        </header>
-        <!-- Banner 区 -->
-        <div class="blog-banner">
-            <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
-            <div class="banner-caption">
+<div class="blog-container">
+    <button id="back-button" class="back-button">
+    <img src="../../../../assets/back-icon.png" alt="返回" class="back-icon"> 返回
+</button>
+    <div class="blog-banner">
+        <img src="../../../../articles/article-thumbnail/ai-banner.png" alt="Banner 图片">
+        <div class="banner-caption"></div>
+    </div>
+    <div class="blog-content-wrapper">
+        <div class="blog-header">
+            <h1 class="blog-title" data-en="Using Figma MCP in Cursor to Generate Design Images">Cursor用Figma MCP直出设计图</h1>
+            <h4 class="blog-subtitle">来自这个 <a href="https://github.com/GLips/Figma-Context-MCP">PO</a>的方法</h4>
+        </div>
+        <div class="blog-author">
+            <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
+            <div class="author-info">
+                <p class="author-name">Cids Ho</p>
+                <p class="author-bio">效果完全不行，甚至不如figma原生的figma to html，但迭代一下估计能用。</p>
             </div>
         </div>
-
-        <!-- 博客内容容器 -->
-        <div class="blog-content-wrapper">
-            <div class="blog-header">
-                <h1 class="blog-title">Cursor用Figma MCP直出设计图</h1>
-                <h4 class="blog-subtitle">来自这个 <a href="https://github.com/GLips/Figma-Context-MCP">PO</a>的方法</h4>
-            </div>
-
-            <!-- 作者信息 -->
-            <div class="blog-author">
-                <img src="../../../../assets/favicon.png" alt="作者头像" class="author-avatar">
-                <div class="author-info">
-                    <p class="author-name">Cids Ho</p>
-                    <p class="author-bio">效果完全不行，甚至不如figma原生的figma to html，但迭代一下估计能用。</p>
-                </div>
-            </div>
-
-            <div class="blog-content">
-                <div class="blog-text">
-
-                    <p>在Github上看到一个能够把通过Cursor MCP Server 读取Figma文件的方法，然后通过agent模式完成设计图到开发的过程。尝试了一下生成出来的内容布局完全不符合需求，但迭代一下或者给予更多提示估计能用。</p>
+        <div class="blog-content">
+            <div class="blog-text">
+<p>在Github上看到一个能够把通过Cursor MCP Server 读取Figma文件的方法，然后通过agent模式完成设计图到开发的过程。尝试了一下生成出来的内容布局完全不符合需求，但迭代一下或者给予更多提示估计能用。</p>
 
                     <p>原版内容对于最新版的Cursor配置上有差异，提供一下我的经验。另外以下内容部分内容转自原帖，仅作翻译。</p>
 
@@ -102,7 +92,7 @@ Message endpoint available at http://localhost:3333/messages</code></pre>
                     </div>
 
                     <ol>3. 配置Cursor</ol>
-                    
+
                     <p>原帖提供的方案与我的Cursor版本（0.47.8）的MCP配置有差异，以下是我的方法。</p>
 
                     <ol>1. 打开Cursor的MCP配置文件，位于：./cursor/mcp.json</ol>
@@ -133,23 +123,17 @@ Message endpoint available at http://localhost:3333/messages</code></pre>
                     <ol>4. 在figma中将对应元件的链接复制过来喂给Cursor Agent。</ol>
 
                     <ol>5. 开工。</ol>
-
-                </div>
-
-                <!-- 日期和标签区 -->
-                <div class="blog-footer">
-                    <p class="blog-date">发布日期：2025年03月19日</p>
-                    <div class="blog-tags">
-                        <span class="tag">AIGC</span>
-                        <span class="tag">界面设计</span>
-                    </div>
-                </div>
+            </div>
+            <div class="blog-footer">
+                <div class="blog-date work-meta"><time datetime="2025-03-19">2025.03.19</time></div>
+                <div class="blog-tags"><span class="tag" data-en="AIGC">AIGC</span>
+<span class="tag" data-en="Interface Design">界面设计</span>
+<span class="tag" data-en="Design">设计</span></div>
             </div>
         </div>
-    </div>  
-    
-    <!-- 脚本 -->
-    <script type="module" src="../../../../scripts/script.js"></script>
-    <script type="module" src="../../../../scripts/blog.js"></script>
+    </div>
+</div>
+</div>
+<script type="module" src="../../../../scripts/script.js"></script>
 </body>
 </html>
