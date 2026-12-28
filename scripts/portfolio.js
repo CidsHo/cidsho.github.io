@@ -321,6 +321,7 @@ export function mount({page, signal, position, visit, replaceURL}) {
                 viewLink('archive', text('全部 ', 'All ') + items.length),
                 viewLink('archive', label('private') + ' ' + (items.length - publicCatalogs[lang].length), {type:'private'})
             );
+            if (search) links.prepend(...search.editorLinks());
             if (scope === 'owner' && invitations) {
                 const button = element('button', 'invite', text('邀请朋友', 'Invite a friend'));
                 button.append(icon('open'));

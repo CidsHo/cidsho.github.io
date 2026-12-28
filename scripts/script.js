@@ -1,3 +1,4 @@
+import {waitForImage} from './pictures.js';
 import {setupPointer} from './pointer.js';
 import {setupContact} from './contact.js';
 import {changePage} from './transitions.js';
@@ -158,6 +159,13 @@ async function prepare(source, position, isPrivate) {
 
 let current;
 let revision = 0;
+let navigating = false;
+// A tab click may supersede the very first request before that page mounts.
+function navigationPending(value) {
+    navigating = value;
+    current.page.setAttribute('aria-busy', String(value || !current.controller));
+}
+
 const locations = new Map();
 const tabState = new Map();
 // Keep one detached view per public tab. A history entry with different
@@ -213,7 +221,14 @@ function restore(position, signal) {
     observer.observe(document.getElementById('page'));
 }
 
+// Only the incoming document's content. Templates, parked tabs, social
+// icons and background prefetches must not drive the navigation animation.
+function watchPictures(page) {
+    for (const image of page.querySelectorAll('img:not(.icon, .back-icon, .author-avatar)')) waitForImage(image);
+}
+
 function mount(page, prepared, position, readerOptions) {
+    page.setAttribute('aria-busy', String(navigating));
     const {module, sheets, guard} = prepared;
     const kind = page.dataset.page;
     const controller = new AbortController();
@@ -245,6 +260,7 @@ function dismiss() {
 
 async function visit(url, options = {}) {
     const request = ++revision;
+    navigationPending(true);
     const kind = route(url);
     const pop = options.pop;
     const state = pop ? history.state : null;
@@ -259,9 +275,14 @@ async function visit(url, options = {}) {
             source = await templateFor(url);
             if (request !== revision) return;
             prepared = await prepare(source, position, kind === 'private');
-            if (request === revision && options.turn) await options.motion;
         }
         if (request !== revision) return;
+        // End the wait before the browser captures the outgoing page.
+        navigationPending(false);
+        if (options.turn) {
+            await options.motion;
+            if (request !== revision) return;
+        }
         let opening;
         if (prepared?.reader && !sensitive && main.has(current.route)) {
             // Forward opens the same reader without a click.
@@ -319,6 +340,7 @@ async function visit(url, options = {}) {
                 document.documentElement.lang = reuse ? saved.lang : 'zh-CN';
                 document.title = reuse ? saved.title : source.title;
                 current.page.replaceWith(page);
+                if (!reuse) watchPictures(page);
                 current = reuse ? saved.view : mount(page, prepared, position, {backdrop, batch, opening, turn:options.turn});
                 if (reuse) current.api.resume?.(position, pop && saved.origin?.anchor);
                 if (reuse && options.worksStart) current.api.update(position);
@@ -342,6 +364,7 @@ async function visit(url, options = {}) {
         });
     } catch (error) {
         if (request !== revision) return;
+        navigationPending(false);
         // Direct links remain the fallback for network failures, custom modules
         // and expired authorizations. The server decides what can be served.
         if (pop || location.href === url.href) location.reload();
@@ -378,6 +401,7 @@ function follow(event) {
     }
     if (link.dataset.tab === current.route && current.id === history.state?.entry) {
         ++revision;
+        navigationPending(false);
         window.scrollTo({top:0});
         return;
     }
@@ -403,6 +427,9 @@ function warm(event) {
 }
 
 async function start() {
+    // Fetch the tiny shared mark before a grid can occupy every connection.
+    const mark = new Image();
+    mark.src = new URL('styles/assets/loading.svg', root).href;
     const url = new URL(location.href);
     const kind = route(url);
     const source = readPage(document, url);
@@ -418,6 +445,8 @@ async function start() {
     const initial = {id, route:kind, url, api:{}, page:source.page,
         sheets:[...document.querySelectorAll('[data-page-style]')]};
     current = initial;
+    source.page.setAttribute('aria-busy', 'true');
+    watchPictures(source.page);
     selectTab(main.has(kind) ? kind : 'portfolio');
     document.addEventListener('click', follow);
     window.addEventListener('popstate', () => visit(new URL(location.href), {pop:true}));
@@ -430,7 +459,10 @@ async function start() {
     try {
         ready = await prepare(source, position, kind === 'private');
     } catch (error) {
-        if (current === initial) throw error;
+        if (current === initial) {
+            source.page.setAttribute('aria-busy', String(navigating));
+            throw error;
+        }
         return;
     }
     if (current !== initial) return;

@@ -866,6 +866,86 @@ html:has(#contact-panel[open]) { overflow: hidden; }
 .cursor-default {
     cursor: default;
 }
+/* The document stays usable during navigation. The tail and star move as one
+   along the lower edge of the fixed header, outside the layout of #page. */
+@media (scripting: enabled) {
+    body:has(> #page:not([aria-busy="false"]))::before,
+    body:has(> #page:not([aria-busy="false"]))::after {
+        content: "";
+        position: fixed;
+        z-index: 901;
+        pointer-events: none;
+        top: var(--nav-space);
+        left: 0;
+        width: clamp(84px, 16vw, 244px);
+        height: 2px;
+        translate: -100% -50%;
+        opacity: 0;
+        background: linear-gradient(90deg, transparent, #ffcf3652 46%, #ffcf36 86%, #fff3b5);
+        animation: page-comet 1.48s .16s cubic-bezier(.32,.06,.52,1) 4;
+    }
+    body:has(> #page:not([aria-busy="false"]))::after {
+        width: 16px;
+        height: 16px;
+        translate: -50% -50%;
+        background: #ffda60;
+        clip-path: polygon(50% 0,59% 33%,68% 42%,100% 50%,68% 58%,59% 67%,50% 100%,41% 67%,32% 58%,0 50%,32% 42%,41% 33%);
+    }
+    /* Before the entry module runs, a failed script must not spin forever. */
+    body:has(> #page[aria-busy="true"])::before,
+    body:has(> #page[aria-busy="true"])::after { animation-iteration-count: infinite; }
+    body.edition::before, body.edition::after { --nav-space: 8px; }
+}
+@keyframes page-comet {
+    0% { transform: translateX(1vw); }
+    14%,75% { opacity: 1; }
+    100% { transform: translateX(99vw); opacity: 0; }
+}
+
+/* Draw inside the reserved image box. No extra wrappers between a photograph
+   and its caption, no extra items in a flex track or a strip of project pages. */
+:root { --waiting-graphic: url('assets/loading.svg'); }
+#page img.waiting-image {
+    color: transparent;
+    background: #1e1e1d var(--waiting-graphic) center / min(72px, 72%) auto no-repeat;
+}
+#page .portfolio-image.waiting-image { background-size: min(54px, 64%); }
+#page .field:not(.expanded) .waiting-image {
+    background: linear-gradient(117deg, #20201f 32%, #34332e 50%, #20201f 68%) 100% 0 / 350% 100%;
+    animation: film-light 1.85s ease-in-out calc(var(--i) * .12s) infinite;
+}
+@keyframes film-light { to { background-position: 0 0; } }
+
+@keyframes page-still { from, to { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) {
+    :root { --waiting-graphic: url('assets/loading.svg#still'); }
+    body:has(> #page:not([aria-busy="false"]))::before,
+    body:has(> #page:not([aria-busy="false"]))::after {
+        animation-name: page-still;
+        transform: translateX(50vw);
+    }
+    #page .field:not(.expanded) .waiting-image {
+        animation: none;
+        background: #20201f var(--waiting-graphic) center / min(38px, 76%) auto no-repeat;
+    }
+}
+
+/* A panorama can be several screens wide. Follow the exposed section
+   without changing its scroll width or intercepting the annotation buttons. */
+#page .long-image.waiting-image { background-image: none; }
+.image-wrapper:has(> .long-image.waiting-image)::before {
+    content: "";
+    display: block;
+    position: sticky;
+    left: calc(50% - 36px);
+    top: calc(50% - 27px);
+    width: 72px;
+    height: 54px;
+    margin-bottom: -54px;
+    background: var(--waiting-graphic) center / contain no-repeat;
+    pointer-events: none;
+}
+
 
 
 /* Shared type scale. Rem units respect the reader's default font size. */

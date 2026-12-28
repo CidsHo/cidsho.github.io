@@ -1,6 +1,6 @@
 import {languageOrb, markLanguage, syncText, translated} from './languageOrb.js';
 import {icon} from './icons.js';
-import {assetURL} from './pictures.js';
+import {assetURL, waitForImage} from './pictures.js';
 import {publicData} from './publicData.js';
 import {strip} from './strip.js';
 import {galleryBackdrop} from './backdrop.js';
@@ -167,10 +167,12 @@ function imageViewer(page, surface, text, signal) {
         const ratio = source.naturalWidth / source.naturalHeight;
         if (Number.isFinite(ratio)) large.style.setProperty('--fitted-width', (ratio * 100) + 'dvh');
         else large.style.removeProperty('--fitted-width');
+        large.style.aspectRatio = source.width && source.height ? 'auto ' + source.width + '/' + source.height : '';
         large.alt = source.alt;
         large.sizes = '100vw';
         large.srcset = source.srcset;
         large.src = source.src;
+        waitForImage(large);
         caption.textContent = images.length > 1 ? (at+1) + ' / ' + images.length : '';
         frameDetails(source);
     }
@@ -303,8 +305,9 @@ export function mountSheet({page, backdrop, dismiss, signal, position, visit, ba
     if (main) main.fetchPriority = 'high';
     if (kind === 'scroll' && main) {
         const sizeStrip = () => {
-            if (!main.naturalWidth) return;
-            const ratio = main.naturalWidth / main.naturalHeight;
+            const ratio = main.naturalWidth / main.naturalHeight ||
+                Number(main.getAttribute('width')) / Number(main.getAttribute('height'));
+            if (!Number.isFinite(ratio) || ratio <= 0) return;
             surface.style.setProperty('--frame-ratio',ratio);
             // Measure the available page width before the single-panel width cap.
             const side = ratio < 1 && page.clientWidth >= 760 && !!surface.querySelector('.interest-point');

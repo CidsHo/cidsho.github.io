@@ -173,7 +173,7 @@ export function switchCollection(root, direction, changedView) {
         }));
         // The title and timeline controls are not cards, but should enter
         // with the first row when their collection changes.
-        const extras = changedView ? '.title-ink, .timeline-nav, #portfolio-grid .timeline-year > h3'
+        const extras = changedView ? '.title-ink, #subviews, #year-filter, #portfolio-grid .timeline-year > h3'
             : '#portfolio-grid .timeline-year > h3';
         for (const item of document.querySelectorAll(extras)) {
             if (visible(item.getBoundingClientRect())) play(item, [{opacity:0},{opacity:1}]);

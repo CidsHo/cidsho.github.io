@@ -79,6 +79,7 @@
     --film: min(76vw, 1000px, max(55vw, 105svh));
     --height: calc(var(--film) * 9 / 21);
     --ratio: 2.3333;
+    --count: 5;
     --frame: var(--height);
     --wide: min(var(--film), var(--frame) * var(--ratio));
     --slice: max(44px, var(--height) * .207);
@@ -97,6 +98,20 @@
 }
 @media (max-height:740px) {
     .screen-container { --film: min(76vw, max(25rem, 112svh - 100px)); }
+}
+/* Reserve the five folded stills while the catalog itself is in flight. */
+@media (scripting: enabled) {
+    #page[aria-busy="true"] #stage:empty::before {
+        content: "";
+        --step: calc(var(--slice) + var(--gap));
+        width: var(--slice);
+        height: var(--height);
+        color: #222;
+        background: currentColor;
+        border-radius: clamp(9px, 1vw, 17px);
+        box-shadow: calc(-2 * var(--step)) 0, calc(-1 * var(--step)) 0,
+                    var(--step) 0, calc(2 * var(--step)) 0;
+    }
 }
 .field-strip {
     display: flex;

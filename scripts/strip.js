@@ -1,4 +1,4 @@
-import {assetURL} from './pictures.js';
+import {assetURL, waitForImage} from './pictures.js';
 
 // An inert first screen for each neighbour, with no embedded players,
 // controllers, extra album pages or hidden copies of a long document.
@@ -18,6 +18,7 @@ function leadImage(source, base) {
         }).join(', ');
     }
     image.src = new URL(source.getAttribute('src'), base);
+    waitForImage(image);
     return image;
 }
 
